@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Management Directory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111418] dark:text-white transition-colors duration-200">
+<!-- Main Container -->
+<div class="relative flex h-auto min-h-screen w-full flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-background-dark px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<div class="size-8 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Bright Star Basic School</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="flex items-center gap-9">
+<a class="text-[#111418] dark:text-gray-200 text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary pb-1" href="#">Students</a>
+<a class="text-[#111418] dark:text-gray-200 text-sm font-medium hover:text-primary transition-colors" href="#">Teachers</a>
+<a class="text-[#111418] dark:text-gray-200 text-sm font-medium hover:text-primary transition-colors" href="#">Classes</a>
+</nav>
+<div class="flex gap-2">
+<button class="flex size-10 cursor-pointer items-center justify-center rounded-lg bg-[#f0f2f4] dark:bg-gray-800 text-[#111418] dark:text-white hover:bg-gray-200 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex size-10 cursor-pointer items-center justify-center rounded-lg bg-[#f0f2f4] dark:bg-gray-800 text-[#111418] dark:text-white hover:bg-gray-200 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary" data-alt="User avatar for school administrator profile" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAbhEWPOv_zJvKxKjnbNhRCwat5tPic3NAaz2_nnBRRkBsT8XVF9_AdLovSsVJzmHb9zD2_YnDTTSzIrnZ3ySJgP71LLLsAHw2TVGqyzPMj0ILvGDwflaYU9JErjOTY0zgkEVUfpRLxxrPR0cE-d4viNOlZ6_AnG_J9uR-cMKdGsOw4dgAxTqmJXrBG7fNI7LsZyQW1Jucn8TUIQnMQjD_EFm7azIysbvn67A9I-l6bLYSKRevBsLVvP48cKsLw3aGZdBxOGw1SKnLN");'></div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 flex flex-col items-center py-8">
+<div class="w-full max-w-[1200px] px-6 flex flex-col gap-6">
+<!-- Page Heading Section -->
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-[#111418] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Student Directory</h1>
+<p class="text-[#617589] dark:text-gray-400 text-base font-normal">Manage and view all students currently enrolled in the school.</p>
+</div>
+<button class="flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-lg font-bold hover:bg-blue-600 transition-colors shadow-md">
+<span class="material-symbols-outlined">person_add</span>
+<span>Register New Student</span>
+</button>
+</div>
+<!-- Filters Section -->
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-[#dbe0e6] dark:border-gray-700 shadow-sm flex flex-wrap items-end gap-6">
+<div class="flex-1 min-w-[300px]">
+<label class="flex flex-col gap-2">
+<span class="text-[#111418] dark:text-white text-sm font-semibold">Search Students</span>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+<input class="form-input w-full pl-11 pr-4 h-12 rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-[#617589]" placeholder="Search by name, ID, or parent name..."/>
+</div>
+</label>
+</div>
+<div class="min-w-[200px]">
+<label class="flex flex-col gap-2">
+<span class="text-[#111418] dark:text-white text-sm font-semibold">Filter by Class</span>
+<select class="form-select w-full h-12 rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 focus:border-primary focus:ring-1 focus:ring-primary transition-all">
+<option>All Classes</option>
+<option>Class 1</option>
+<option>Class 2</option>
+<option>Class 3</option>
+<option>Class 4</option>
+<option>Class 5</option>
+<option>Class 6</option>
+<option>JHS 1</option>
+<option>JHS 2</option>
+<option>JHS 3</option>
+</select>
+</label>
+</div>
+<div class="min-w-[200px]">
+<label class="flex flex-col gap-2">
+<span class="text-[#111418] dark:text-white text-sm font-semibold">Status</span>
+<select class="form-select w-full h-12 rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 focus:border-primary focus:ring-1 focus:ring-primary transition-all">
+<option>All Statuses</option>
+<option>Active</option>
+<option>Suspended</option>
+<option>Graduated</option>
+<option>Withdrawn</option>
+</select>
+</label>
+</div>
+</div>
+<!-- Student Table Section -->
+<div class="bg-white dark:bg-background-dark rounded-xl border border-[#dbe0e6] dark:border-gray-700 shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#f8f9fa] dark:bg-gray-800/50 border-b border-[#dbe0e6] dark:border-gray-700">
+<th class="px-6 py-4 text-sm font-bold text-[#111418] dark:text-gray-200">ID</th>
+<th class="px-6 py-4 text-sm font-bold text-[#111418] dark:text-gray-200">Student Name</th>
+<th class="px-6 py-4 text-sm font-bold text-[#111418] dark:text-gray-200">Class</th>
+<th class="px-6 py-4 text-sm font-bold text-[#111418] dark:text-gray-200">Parent Phone</th>
+<th class="px-6 py-4 text-sm font-bold text-[#111418] dark:text-gray-200 text-center">Status</th>
+<th class="px-6 py-4 text-sm font-bold text-[#617589] dark:text-gray-400 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#dbe0e6] dark:divide-gray-700">
+<!-- Row 1 -->
+<tr class="hover:bg-blue-50/30 dark:hover:bg-blue-900/10 transition-colors group">
+<td class="px-6 py-5 text-sm font-medium text-[#617589] dark:text-gray-400">ST-001</td>
+<td class="px-6 py-5 text-sm font-bold text-[#111418] dark:text-white flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold">KM</div>
+                                        Kofi Mensah
+                                    </td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-[#f0f2f4] dark:bg-gray-700 text-[#111418] dark:text-white uppercase tracking-wider">Class 4</span>
+</td>
+<td class="px-6 py-5 text-sm font-medium text-[#111418] dark:text-gray-300">
+                                        +233 24 123 4567
+                                    </td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">Active</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all text-xs font-bold">
+<span class="material-symbols-outlined text-sm">visibility</span> View
+                                            </button>
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition-all text-xs font-bold">
+<span class="material-symbols-outlined text-sm">edit</span> Edit
+                                            </button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-blue-50/30 dark:hover:bg-blue-900/10 transition-colors group">
+<td class="px-6 py-5 text-sm font-medium text-[#617589] dark:text-gray-400">ST-042</td>
+<td class="px-6 py-5 text-sm font-bold text-[#111418] dark:text-white flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center font-bold">AS</div>
+                                        Ama Serwaa
+                                    </td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-[#f0f2f4] dark:bg-gray-700 text-[#111418] dark:text-white uppercase tracking-wider">Class 2</span>
+</td>
+<td class="px-6 py-5 text-sm font-medium text-[#111418] dark:text-gray-300">
+                                        +233 50 987 6543
+                                    </td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">Active</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all text-xs font-bold">
+<span class="material-symbols-outlined text-sm">visibility</span> View
+                                            </button>
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition-all text-xs font-bold">
+<span class="material-symbols-outlined text-sm">edit</span> Edit
+                                            </button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-blue-50/30 dark:hover:bg-blue-900/10 transition-colors group">
+<td class="px-6 py-5 text-sm font-medium text-[#617589] dark:text-gray-400">ST-109</td>
+<td class="px-6 py-5 text-sm font-bold text-[#111418] dark:text-white flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-bold">KB</div>
+                                        Kwame Boateng
+                                    </td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-[#f0f2f4] dark:bg-gray-700 text-[#111418] dark:text-white uppercase tracking-wider">JHS 1</span>
+</td>
+<td class="px-6 py-5 text-sm font-medium text-[#111418] dark:text-gray-300">
+                                        +233 27 555 0199
+                                    </td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400">Suspended</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all text-xs font-bold">
+<span class="material-symbols-outlined text-sm">visibility</span> View
+                                            </button>
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition-all text-xs font-bold">
+<span class="material-symbols-outlined text-sm">edit</span> Edit
+                                            </button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-blue-50/30 dark:hover:bg-blue-900/10 transition-colors group">
+<td class="px-6 py-5 text-sm font-medium text-[#617589] dark:text-gray-400">ST-076</td>
+<td class="px-6 py-5 text-sm font-bold text-[#111418] dark:text-white flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center font-bold">AO</div>
+                                        Abena Osei
+                                    </td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-[#f0f2f4] dark:bg-gray-700 text-[#111418] dark:text-white uppercase tracking-wider">Class 6</span>
+</td>
+<td class="px-6 py-5 text-sm font-medium text-[#111418] dark:text-gray-300">
+                                        +233 20 444 3322
+                                    </td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">Active</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all text-xs font-bold">
+<span class="material-symbols-outlined text-sm">visibility</span> View
+                                            </button>
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition-all text-xs font-bold">
+<span class="material-symbols-outlined text-sm">edit</span> Edit
+                                            </button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-blue-50/30 dark:hover:bg-blue-900/10 transition-colors group">
+<td class="px-6 py-5 text-sm font-medium text-[#617589] dark:text-gray-400">ST-221</td>
+<td class="px-6 py-5 text-sm font-bold text-[#111418] dark:text-white flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold">YA</div>
+                                        Yaw Appiah
+                                    </td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-[#f0f2f4] dark:bg-gray-700 text-[#111418] dark:text-white uppercase tracking-wider">JHS 3</span>
+</td>
+<td class="px-6 py-5 text-sm font-medium text-[#111418] dark:text-gray-300">
+                                        +233 55 111 2233
+                                    </td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400">Graduated</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all text-xs font-bold">
+<span class="material-symbols-outlined text-sm">visibility</span> View
+                                            </button>
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition-all text-xs font-bold">
+<span class="material-symbols-outlined text-sm">edit</span> Edit
+                                            </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between px-6 py-4 bg-[#f8f9fa] dark:bg-gray-800/50 border-t border-[#dbe0e6] dark:border-gray-700">
+<span class="text-sm text-[#617589] dark:text-gray-400 font-medium">Showing <span class="text-[#111418] dark:text-white font-bold">1-5</span> of <span class="text-[#111418] dark:text-white font-bold">124</span> students</span>
+<div class="flex items-center gap-1">
+<a class="flex size-9 items-center justify-center rounded-lg hover:bg-[#e0e3e7] dark:hover:bg-gray-700 text-[#111418] dark:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">chevron_left</span>
+</a>
+<a class="text-sm font-bold flex size-9 items-center justify-center text-white rounded-lg bg-primary shadow-sm" href="#">1</a>
+<a class="text-sm font-medium flex size-9 items-center justify-center text-[#111418] dark:text-white rounded-lg hover:bg-[#f0f2f4] dark:hover:bg-gray-700 transition-colors" href="#">2</a>
+<a class="text-sm font-medium flex size-9 items-center justify-center text-[#111418] dark:text-white rounded-lg hover:bg-[#f0f2f4] dark:hover:bg-gray-700 transition-colors" href="#">3</a>
+<span class="text-gray-400 px-2">...</span>
+<a class="text-sm font-medium flex size-9 items-center justify-center text-[#111418] dark:text-white rounded-lg hover:bg-[#f0f2f4] dark:hover:bg-gray-700 transition-colors" href="#">25</a>
+<a class="flex size-9 items-center justify-center rounded-lg hover:bg-[#e0e3e7] dark:hover:bg-gray-700 text-[#111418] dark:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Footer Stats (Quick Overview) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-[#dbe0e6] dark:border-gray-700 flex items-center gap-4 shadow-sm">
+<div class="size-12 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">groups</span>
+</div>
+<div>
+<p class="text-xs font-bold text-[#617589] dark:text-gray-400 uppercase tracking-wider">Total Students</p>
+<p class="text-2xl font-black text-[#111418] dark:text-white">1,245</p>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-[#dbe0e6] dark:border-gray-700 flex items-center gap-4 shadow-sm">
+<div class="size-12 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600">
+<span class="material-symbols-outlined text-3xl">check_circle</span>
+</div>
+<div>
+<p class="text-xs font-bold text-[#617589] dark:text-gray-400 uppercase tracking-wider">Active Enrollment</p>
+<p class="text-2xl font-black text-[#111418] dark:text-white">1,180</p>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-[#dbe0e6] dark:border-gray-700 flex items-center gap-4 shadow-sm">
+<div class="size-12 rounded-full bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center text-amber-600">
+<span class="material-symbols-outlined text-3xl">warning</span>
+</div>
+<div>
+<p class="text-xs font-bold text-[#617589] dark:text-gray-400 uppercase tracking-wider">Attendance Alerts</p>
+<p class="text-2xl font-black text-[#111418] dark:text-white">12</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Help Button -->
+<button class="fixed bottom-8 right-8 bg-background-dark dark:bg-primary text-white p-4 rounded-full shadow-xl hover:scale-105 transition-transform flex items-center justify-center z-50">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<script>
+    async function fetchStudents(params) {
+        const query = params ? '?' + new URLSearchParams(params).toString() : '';
+        try {
+            const response = await fetch('/api/students' + query);
+            if (!response.ok) {
+                return [];
+            }
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            return [];
+        }
+    }
+
+    async function createStudent(student) {
+        try {
+            const response = await fetch('/api/students', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(student)
+            });
+            if (!response.ok) {
+                return null;
+            }
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            return null;
+        }
+    }
+</script>
+</body></html>

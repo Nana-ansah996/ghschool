@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Class and Subject Overview | Ghana School Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111418] dark:text-white transition-colors duration-200">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 flex items-center justify-between border-b border-solid border-[#e5e7eb] dark:border-[#2d3748] bg-white dark:bg-[#1a2633] px-10 py-3 shadow-sm">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-tight">Ghana School Manager</h2>
+</div>
+<nav class="hidden lg:flex items-center gap-9">
+<a class="text-[#111418] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-bold" href="#">Classes</a>
+<a class="text-[#111418] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Students</a>
+<a class="text-[#111418] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Teachers</a>
+<a class="text-[#111418] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<label class="hidden md:flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-[#f0f2f4] dark:bg-[#2d3748]">
+<div class="text-[#617589] flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:outline-0 focus:ring-0 text-[#111418] dark:text-white placeholder:text-[#617589] px-4 pl-2 text-sm font-normal" placeholder="Search classes..."/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2d3748] text-[#111418] dark:text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2d3748] text-[#111418] dark:text-white">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-gray-200" data-alt="Headshot of school administrator" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCipVKSyyJIxrV9axRQvWbo0GxE-OMcAI0oSyYGYp_hw9zLT9rcF4x1mk8f4AxWTNe24ZMJpcPYcotwD6xd8COZu6of6ALkwS2vPGROju-aVWxRQbcAwoStdH_rxLGrrh57b6r9aXRgEA0-0-FC2MKEMp4YC8Lz2N19o9rj6VHJz55AGM1nMH1XQC-jOkJvSAaQSHUXY7Vv3TgCshE8StcaV_VS-aaksmYTmgUuRtp4OCWtpfBwVxMkPcJiACXAeCLFNKe39IZCIYy5");'></div>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-8">
+<div class="layout-content-container flex flex-col w-full max-w-[1200px] px-6 lg:px-10 gap-6">
+<!-- Page Heading -->
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-[#111418] dark:text-white text-3xl font-black leading-tight tracking-tight">Class and Subject Overview</h1>
+<p class="text-[#617589] dark:text-gray-400 text-base font-normal">Manage your school's curriculum and grade levels in one place.</p>
+</div>
+<button class="flex items-center justify-center gap-2 rounded-lg h-12 px-6 bg-primary text-white text-sm font-bold transition-transform active:scale-95 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-xl">add_circle</span>
+<span>Add New Class</span>
+</button>
+</div>
+<!-- Filters / Chips -->
+<div class="flex items-center justify-between bg-white dark:bg-[#1a2633] p-2 rounded-xl border border-[#e5e7eb] dark:border-[#2d3748]">
+<div class="flex gap-2 overflow-x-auto no-scrollbar">
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/10 text-primary px-4 border border-primary/20">
+<p class="text-sm font-bold">All Levels</p>
+<span class="material-symbols-outlined text-lg">filter_list</span>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#f0f2f4] dark:bg-[#2d3748] px-4 text-[#111418] dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<p class="text-sm font-medium">Pre-School</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#f0f2f4] dark:bg-[#2d3748] px-4 text-[#111418] dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<p class="text-sm font-medium">Lower Primary</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#f0f2f4] dark:bg-[#2d3748] px-4 text-[#111418] dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<p class="text-sm font-medium">Upper Primary</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#f0f2f4] dark:bg-[#2d3748] px-4 text-[#111418] dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<p class="text-sm font-medium">JHS</p>
+</button>
+</div>
+<div class="hidden sm:flex items-center gap-2 pr-2">
+<span class="text-xs font-medium text-[#617589]">Sort by:</span>
+<select class="text-sm font-medium bg-transparent border-none focus:ring-0 cursor-pointer text-[#111418] dark:text-white">
+<option>Grade Level</option>
+<option>Population</option>
+<option>Subject Count</option>
+</select>
+</div>
+</div>
+<!-- Class Cards Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="group flex flex-col gap-4 p-5 rounded-xl bg-white dark:bg-[#1a2633] border border-[#e5e7eb] dark:border-[#2d3748] hover:shadow-xl hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-lg bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl font-bold">child_care</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-[#111418] dark:text-white">Nursery 2</h3>
+<p class="text-xs font-medium text-blue-600 bg-blue-50 dark:bg-blue-900/20 px-2 py-0.5 rounded inline-block">Pre-School</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#617589] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<div class="flex gap-4 py-2">
+<div class="flex items-center gap-1 text-[#617589] dark:text-gray-400">
+<span class="material-symbols-outlined text-lg">groups</span>
+<span class="text-sm font-medium">25 Students</span>
+</div>
+<div class="flex items-center gap-1 text-[#617589] dark:text-gray-400">
+<span class="material-symbols-outlined text-lg">menu_book</span>
+<span class="text-sm font-medium">5 Subjects</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">Numeracy</span>
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">Literacy</span>
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">Creative Arts</span>
+<span class="text-[10px] font-bold px-2 py-1 rounded bg-primary/5 text-primary">+2 more</span>
+</div>
+<div class="mt-2 pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center gap-2">
+<div class="size-6 rounded-full bg-gray-300" data-alt="Avatar of Mrs. Alice Mensah" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB_EJz_tUQMFz25eLwNQ7KcRlDAo7wf3bOU99dTVN2bc3dDRYfS6d6KyVWxQDCPQjLDO6SBGRUerSsARFYucfshPYrKM0JJwk8FTu-mO2aVjDASDa6aRQOaeRgk0RbdnWzCcFL_FanTjDFXYq4ej9vGIt8fRecgbX285RH4NP2qXtTaulNzLTQwheTFQTUfqzPwObLSt3aKxSnp11rXH02ISXx-siTowstB-TSLOZynK_i5QSI5vWhKwOSSLQoK0s8XOD-nMEoIo_Cb");'></div>
+<span class="text-xs text-[#617589]">Mrs. Alice Mensah</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group flex flex-col gap-4 p-5 rounded-xl bg-white dark:bg-[#1a2633] border border-[#e5e7eb] dark:border-[#2d3748] hover:shadow-xl hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-lg bg-green-100 dark:bg-green-900/40 flex items-center justify-center text-green-600">
+<span class="material-symbols-outlined text-2xl font-bold">school</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-[#111418] dark:text-white">Primary 1</h3>
+<p class="text-xs font-medium text-green-600 bg-green-50 dark:bg-green-900/20 px-2 py-0.5 rounded inline-block">Lower Primary</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#617589] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<div class="flex gap-4 py-2">
+<div class="flex items-center gap-1 text-[#617589] dark:text-gray-400">
+<span class="material-symbols-outlined text-lg">groups</span>
+<span class="text-sm font-medium">42 Students</span>
+</div>
+<div class="flex items-center gap-1 text-[#617589] dark:text-gray-400">
+<span class="material-symbols-outlined text-lg">menu_book</span>
+<span class="text-sm font-medium">8 Subjects</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">Mathematics</span>
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">English</span>
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">Science</span>
+<span class="text-[10px] font-bold px-2 py-1 rounded bg-primary/5 text-primary">+5 more</span>
+</div>
+<div class="mt-2 pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center gap-2">
+<div class="size-6 rounded-full bg-gray-300" data-alt="Avatar of Mr. Kofi Osei" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBqEviE7P6gdUeMzM7urZ6afAWE-MsjcGID9os0XIXTni3MpNDkSedWIoeLJzUAShXuDQkBhfH3qwMl32TBU80uk41vl0j4MYiY144yMSrDqE0JNYwhBvThC8GM1J3m3n1xp5IPY5ipJkxGdxfmkyejskH7_do2pPU70u27dR11_AAmQaio6Gj1SJ8pqhx6vXzQJQp_edMpmvEp3KRj7zg7dY80LLfvqnxD5Eg67dz3GS6PRnW_38RNh0vje52Szt7nOTwtNvzyGPU3");'></div>
+<span class="text-xs text-[#617589]">Mr. Kofi Osei</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group flex flex-col gap-4 p-5 rounded-xl bg-white dark:bg-[#1a2633] border border-[#e5e7eb] dark:border-[#2d3748] hover:shadow-xl hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-lg bg-orange-100 dark:bg-orange-900/40 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined text-2xl font-bold">history_edu</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-[#111418] dark:text-white">Primary 4</h3>
+<p class="text-xs font-medium text-orange-600 bg-orange-50 dark:bg-orange-900/20 px-2 py-0.5 rounded inline-block">Upper Primary</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#617589] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<div class="flex gap-4 py-2">
+<div class="flex items-center gap-1 text-[#617589] dark:text-gray-400">
+<span class="material-symbols-outlined text-lg">groups</span>
+<span class="text-sm font-medium">38 Students</span>
+</div>
+<div class="flex items-center gap-1 text-[#617589] dark:text-gray-400">
+<span class="material-symbols-outlined text-lg">menu_book</span>
+<span class="text-sm font-medium">10 Subjects</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">Our World Our People</span>
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">Maths</span>
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">French</span>
+<span class="text-[10px] font-bold px-2 py-1 rounded bg-primary/5 text-primary">+7 more</span>
+</div>
+<div class="mt-2 pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center gap-2">
+<div class="size-6 rounded-full bg-gray-300" data-alt="Avatar of Ms. Mary Appiah" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBKKIphJEJ6JehGK3EWUfiLqTiLtvtPK6ZrKMrYPLPybinwdDWppB-zS2S58LP-0mA2ksDoI-KE3H8v13gI-dnVKsf1yIUq_AeiGQY_nMj78Vm8TOUDHCFKCIxKNBiwp9ZYV4zIF1qba_gHvjFggTjriD0v8HtrWpyrg_enpZnjRnOzZsp_2He56YiSHziNw_nHagzWO5gaJMsoaj5N07Yg299zGSAhjrVZB0iUCxUdORzP6mf8_d-pwZMDu9ynm_HZLt2hmxleZj4W");'></div>
+<span class="text-xs text-[#617589]">Ms. Mary Appiah</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group flex flex-col gap-4 p-5 rounded-xl bg-white dark:bg-[#1a2633] border border-[#e5e7eb] dark:border-[#2d3748] hover:shadow-xl hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-lg bg-purple-100 dark:bg-purple-900/40 flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined text-2xl font-bold">workspace_premium</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-[#111418] dark:text-white">JHS 1</h3>
+<p class="text-xs font-medium text-purple-600 bg-purple-50 dark:bg-purple-900/20 px-2 py-0.5 rounded inline-block">JHS</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#617589] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<div class="flex gap-4 py-2">
+<div class="flex items-center gap-1 text-[#617589] dark:text-gray-400">
+<span class="material-symbols-outlined text-lg">groups</span>
+<span class="text-sm font-medium">45 Students</span>
+</div>
+<div class="flex items-center gap-1 text-[#617589] dark:text-gray-400">
+<span class="material-symbols-outlined text-lg">menu_book</span>
+<span class="text-sm font-medium">12 Subjects</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">Computing</span>
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">Pre-Tech</span>
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">RME</span>
+<span class="text-[10px] font-bold px-2 py-1 rounded bg-primary/5 text-primary">+9 more</span>
+</div>
+<div class="mt-2 pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center gap-2">
+<div class="size-6 rounded-full bg-gray-300" data-alt="Avatar of Mr. David Boateng" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDZ9uvktk5vQcfZSpY7YmpIEn7Q7hMM4r39rQYOlY5BNJOnrNomCEMOsAq-dBc-KQUtlK-9QDqa2YPok4aDbxy_zL3ImvBY8nzAfdNyHZAbZHnedjfcWbT3-FW-pfVkXv7Kkuqg7Djsr1bCFyaWCc87po7Sb9n7mfqngcXgFOgQeujUDT-K6mYzXXB448rjgJ-pyQO2M6oAodnQl9HjGynqzfJrd5ErH1sWHrJZ_zLchmAc1W1LqJhy6_lvONqEDFqH159GhQHflILB");'></div>
+<span class="text-xs text-[#617589]">Mr. David Boateng</span>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group flex flex-col gap-4 p-5 rounded-xl bg-white dark:bg-[#1a2633] border border-[#e5e7eb] dark:border-[#2d3748] hover:shadow-xl hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-lg bg-purple-100 dark:bg-purple-900/40 flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined text-2xl font-bold">auto_stories</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-[#111418] dark:text-white">JHS 3</h3>
+<p class="text-xs font-medium text-purple-600 bg-purple-50 dark:bg-purple-900/20 px-2 py-0.5 rounded inline-block">JHS</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#617589] group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<div class="flex gap-4 py-2">
+<div class="flex items-center gap-1 text-[#617589] dark:text-gray-400">
+<span class="material-symbols-outlined text-lg">groups</span>
+<span class="text-sm font-medium">30 Students</span>
+</div>
+<div class="flex items-center gap-1 text-[#617589] dark:text-gray-400">
+<span class="material-symbols-outlined text-lg">menu_book</span>
+<span class="text-sm font-medium">13 Subjects</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">Soc Studies</span>
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">Int Science</span>
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">BDT</span>
+<span class="text-[10px] font-bold px-2 py-1 rounded bg-primary/5 text-primary">+10 more</span>
+</div>
+<div class="mt-2 pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center gap-2">
+<div class="size-6 rounded-full bg-gray-300" data-alt="Avatar of Dr. Kwame Addo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD9yBPwycbq7aq18EGQ0w0LreX8j0suGBWSvA9kCMFrTr1KmsYtz-Z9jVq7qv-VG_nlnjiBVGQmzzn-wi4WiZ1oa5j4SdVP276K3VfTrpGLvYGPZfbcNSpUkIMIFtXSMIYRwF42OaeRVZ4UM_YDB9w-bSR14wZso-Sb27xHxw9y0k_VDNlLZejhLikL8jsfY6ftkFjKzkjo5C5WIvsLiedGRJwJjATWbmqaXEvpvF1sohNFs6dZb4Tl1zfN4Uz8DMC5on4WxZgbg2by");'></div>
+<span class="text-xs text-[#617589]">Dr. Kwame Addo</span>
+</div>
+</div>
+<!-- Empty Placeholder Card to Show Grid Behavior -->
+<div class="flex flex-col items-center justify-center gap-4 p-5 rounded-xl border-2 border-dashed border-[#e5e7eb] dark:border-[#2d3748] bg-gray-50/50 dark:bg-[#1a2633]/50 opacity-60">
+<span class="material-symbols-outlined text-4xl text-[#617589]">add_box</span>
+<p class="text-sm font-medium text-[#617589]">Create New Entry</p>
+</div>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-center p-8 gap-1">
+<a class="flex size-10 items-center justify-center text-[#111418] dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">chevron_left</span>
+</a>
+<a class="text-sm font-bold flex size-10 items-center justify-center text-white rounded-lg bg-primary shadow-md" href="#">1</a>
+<a class="text-sm font-normal flex size-10 items-center justify-center text-[#111418] dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors" href="#">2</a>
+<a class="text-sm font-normal flex size-10 items-center justify-center text-[#111418] dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors" href="#">3</a>
+<span class="text-sm flex size-10 items-center justify-center text-gray-400">...</span>
+<a class="text-sm font-normal flex size-10 items-center justify-center text-[#111418] dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors" href="#">8</a>
+<a class="flex size-10 items-center justify-center text-[#111418] dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">chevron_right</span>
+</a>
+</div>
+</div>
+</main>
+</div>
+<script>
+    async function fetchClasses() {
+        try {
+            const response = await fetch('/api/classes');
+            if (!response.ok) {
+                return [];
+            }
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            return [];
+        }
+    }
+
+    async function fetchSubjects() {
+        try {
+            const response = await fetch('/api/subjects');
+            if (!response.ok) {
+                return [];
+            }
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            return [];
+        }
+    }
+</script>
+</body></html>

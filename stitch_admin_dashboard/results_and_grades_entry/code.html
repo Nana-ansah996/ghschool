@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Results and Grades Entry | EduGhana SMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111418] dark:text-white transition-colors duration-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#dbe0e6] dark:border-gray-800 bg-white dark:bg-background-dark px-6 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z"></path>
+</svg>
+</div>
+<h2 class="text-[#111418] dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">EduGhana SMS</h2>
+</div>
+<label class="flex flex-col min-w-40 !h-10 max-w-64 hidden md:flex">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-[#f0f2f4] dark:bg-gray-800">
+<div class="text-[#617589] flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:ring-0 text-[#111418] dark:text-white placeholder:text-[#617589] px-4 pl-2 text-sm font-normal" placeholder="Find student..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<nav class="hidden lg:flex items-center gap-8">
+<a class="text-[#617589] hover:text-primary text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-[#617589] hover:text-primary text-sm font-medium transition-colors" href="#">Students</a>
+<a class="text-[#617589] hover:text-primary text-sm font-medium transition-colors" href="#">Attendance</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary py-1" href="#">Grades</a>
+</nav>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-gray-800 text-[#111418] dark:text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-gray-800 text-[#111418] dark:text-white">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="Teacher profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDDDAZbVhyd9SREw5UW6_fTRRrHweRI3cZmj5ENyEWQLIf5Pie7Yo9pGSIozQf3ytdS14fN0SqZCY9KnA4-3qvYGco26Sfoq6j4_7v7NIbEAwC4YwoUd_IhE3TvmLSfMHQn0999MOtUnbgV6zNgqhz80I9zdZYgk2zragU3hKkr2jLlpSvexZwYIrkyOY8-Oy68aFkgfo4WGnfiBa4ab12lWu1JiqD-tASlE4ZmxeZ9vDR6LgKXeOhhw0vWeDKGcYfWO9S8JWHT8Zg-");'></div>
+</div>
+</header>
+<main class="flex flex-1 flex-col items-center">
+<div class="w-full max-w-[1200px] px-6 py-8 flex flex-col gap-6">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap items-center gap-2 text-sm">
+<a class="text-[#617589] hover:text-primary font-medium" href="#">Academic Year 2023/24</a>
+<span class="material-symbols-outlined text-sm text-[#617589]">chevron_right</span>
+<a class="text-[#617589] hover:text-primary font-medium" href="#">Junior High 2</a>
+<span class="material-symbols-outlined text-sm text-[#617589]">chevron_right</span>
+<span class="text-[#111418] dark:text-white font-semibold">Mathematics - Term 2</span>
+</div>
+<!-- Page Heading & Export -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white dark:bg-background-dark p-6 rounded-xl border border-[#dbe0e6] dark:border-gray-800 shadow-sm">
+<div class="flex flex-col gap-1">
+<h1 class="text-[#111418] dark:text-white text-3xl font-black leading-tight tracking-tight">Results and Grades Entry</h1>
+<p class="text-[#617589] text-base font-normal">
+<span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-sm">info</span> Grading System:</span> 
+                                Class Work (30%), Mid-term (20%), Exams (50%)
+                            </p>
+</div>
+<div class="flex gap-3 w-full md:w-auto">
+<button class="flex flex-1 md:flex-none items-center justify-center gap-2 rounded-lg h-10 px-4 bg-[#f0f2f4] dark:bg-gray-800 text-[#111418] dark:text-white text-sm font-bold border border-transparent hover:border-[#dbe0e6]">
+<span class="material-symbols-outlined text-lg">download</span>
+<span>Export CSV</span>
+</button>
+<button class="flex flex-1 md:flex-none items-center justify-center gap-2 rounded-lg h-10 px-6 bg-primary text-white text-sm font-bold shadow-md hover:bg-primary/90">
+<span class="material-symbols-outlined text-lg">save</span>
+<span>Save All</span>
+</button>
+</div>
+</div>
+<!-- Progress and Filtering -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 bg-white dark:bg-background-dark p-6 rounded-xl border border-[#dbe0e6] dark:border-gray-800 shadow-sm">
+<div class="flex flex-col gap-3">
+<div class="flex gap-6 justify-between items-center">
+<p class="text-[#111418] dark:text-white text-base font-semibold leading-normal">Grading Completion Progress</p>
+<p class="text-primary text-sm font-bold leading-normal">32 / 40 Students Done</p>
+</div>
+<div class="h-3 rounded-full bg-[#dbe0e6] dark:bg-gray-800 overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 80%;"></div>
+</div>
+<div class="flex justify-between text-[#617589] text-xs font-medium">
+<p>8 students remaining for Term 2</p>
+<p>80% Complete</p>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-[#dbe0e6] dark:border-gray-800 shadow-sm flex flex-col justify-center">
+<p class="text-[#617589] text-xs font-bold uppercase tracking-wider mb-2">Auto-Save Status</p>
+<div class="flex items-center gap-2 text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined">cloud_done</span>
+<span class="text-sm font-medium">All changes synced 2 mins ago</span>
+</div>
+</div>
+</div>
+<!-- Main Grades Table Container -->
+<div class="bg-white dark:bg-background-dark rounded-xl border border-[#dbe0e6] dark:border-gray-800 shadow-lg overflow-hidden">
+<div class="p-4 border-b border-[#dbe0e6] dark:border-gray-800 bg-gray-50/50 dark:bg-gray-900/50 flex justify-between items-center">
+<h3 class="font-bold text-[#111418] dark:text-white">Student Mark Sheet</h3>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-sm text-[#617589]">
+<span class="w-3 h-3 rounded-full bg-red-500"></span>
+<span>Errors Found</span>
+</div>
+<span class="h-4 w-[1px] bg-[#dbe0e6] dark:bg-gray-700"></span>
+<div class="flex items-center gap-2 text-sm text-[#617589]">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span>Unsaved Changes</span>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-white dark:bg-background-dark border-b border-[#dbe0e6] dark:border-gray-800">
+<th class="px-6 py-4 text-[#111418] dark:text-white text-xs font-bold uppercase tracking-wider sticky left-0 bg-white dark:bg-background-dark z-10 w-64 shadow-[2px_0_5px_rgba(0,0,0,0.05)]">
+                                            Student Name
+                                        </th>
+<th class="px-6 py-4 text-[#111418] dark:text-white text-xs font-bold uppercase tracking-wider w-40">
+                                            Class Work (30)
+                                        </th>
+<th class="px-6 py-4 text-[#111418] dark:text-white text-xs font-bold uppercase tracking-wider w-40">
+                                            Mid-term (20)
+                                        </th>
+<th class="px-6 py-4 text-[#111418] dark:text-white text-xs font-bold uppercase tracking-wider w-40">
+                                            Final Exam (50)
+                                        </th>
+<th class="px-6 py-4 text-[#111418] dark:text-white text-xs font-bold uppercase tracking-wider w-32">
+                                            Total (100)
+                                        </th>
+<th class="px-6 py-4 text-[#111418] dark:text-white text-xs font-bold uppercase tracking-wider w-32">
+                                            Grade
+                                        </th>
+<th class="px-6 py-4 text-[#617589] text-xs font-bold uppercase tracking-wider w-24 text-center">
+                                            Actions
+                                        </th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#dbe0e6] dark:divide-gray-800">
+<!-- Row 1: Valid Data -->
+<tr class="hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+<td class="px-6 py-4 sticky left-0 bg-white dark:bg-background-dark z-10 shadow-[2px_0_5px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col">
+<span class="text-[#111418] dark:text-white font-bold">Abena Mansa</span>
+<span class="text-[#617589] text-[10px] font-medium uppercase">STU-001</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<input class="w-full h-10 px-3 rounded-lg border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-primary focus:border-primary" max="30" type="number" value="25"/>
+</td>
+<td class="px-6 py-4">
+<input class="w-full h-10 px-3 rounded-lg border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-primary focus:border-primary" max="20" type="number" value="15"/>
+</td>
+<td class="px-6 py-4">
+<input class="w-full h-10 px-3 rounded-lg border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-primary focus:border-primary" max="50" type="number" value="40"/>
+</td>
+<td class="px-6 py-4">
+<div class="h-10 flex items-center px-4 rounded-lg bg-[#f0f2f4] dark:bg-gray-800 text-primary font-black">80</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 font-bold text-sm">A</span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-[#617589] hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Error Case -->
+<tr class="bg-red-50/30 dark:bg-red-900/10">
+<td class="px-6 py-4 sticky left-0 bg-red-50/50 dark:bg-background-dark/80 z-10 shadow-[2px_0_5px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col">
+<span class="text-[#111418] dark:text-white font-bold">Kofi Mensah</span>
+<span class="text-[#617589] text-[10px] font-medium uppercase">STU-002</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="relative">
+<input class="w-full h-10 px-3 rounded-lg border-red-500 bg-white dark:bg-gray-800 text-sm focus:ring-red-500 focus:border-red-500" type="number" value="35"/>
+<div class="absolute -top-8 left-0 z-20 bg-red-600 text-white text-[10px] px-2 py-1 rounded shadow-lg whitespace-nowrap">
+                                                    Max score is 30
+                                                </div>
+</div>
+</td>
+<td class="px-6 py-4">
+<input class="w-full h-10 px-3 rounded-lg border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-primary focus:border-primary" max="20" type="number" value="12"/>
+</td>
+<td class="px-6 py-4">
+<input class="w-full h-10 px-3 rounded-lg border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-primary focus:border-primary" max="50" type="number" value="35"/>
+</td>
+<td class="px-6 py-4">
+<div class="h-10 flex items-center px-4 rounded-lg bg-[#f0f2f4] dark:bg-gray-800 text-red-600 font-black">82</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 font-bold text-sm">ERR</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="material-symbols-outlined text-red-500" title="Please fix score">warning</span>
+</td>
+</tr>
+<!-- Row 3: Mid Range -->
+<tr class="hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+<td class="px-6 py-4 sticky left-0 bg-white dark:bg-background-dark z-10 shadow-[2px_0_5px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col">
+<span class="text-[#111418] dark:text-white font-bold">Esi Boateng</span>
+<span class="text-[#617589] text-[10px] font-medium uppercase">STU-003</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<input class="w-full h-10 px-3 rounded-lg border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-primary focus:border-primary" max="30" type="number" value="18"/>
+</td>
+<td class="px-6 py-4">
+<input class="w-full h-10 px-3 rounded-lg border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-primary focus:border-primary" max="20" type="number" value="10"/>
+</td>
+<td class="px-6 py-4">
+<input class="w-full h-10 px-3 rounded-lg border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-primary focus:border-primary" max="50" type="number" value="28"/>
+</td>
+<td class="px-6 py-4">
+<div class="h-10 flex items-center px-4 rounded-lg bg-[#f0f2f4] dark:bg-gray-800 text-primary font-black">56</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400 font-bold text-sm">C+</span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-[#617589] hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Unentered Data -->
+<tr class="hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+<td class="px-6 py-4 sticky left-0 bg-white dark:bg-background-dark z-10 shadow-[2px_0_5px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col">
+<span class="text-[#111418] dark:text-white font-bold">Ama Serwaa</span>
+<span class="text-[#617589] text-[10px] font-medium uppercase">STU-005</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<input class="w-full h-10 px-3 rounded-lg border-dashed border-2 border-primary/40 bg-white dark:bg-gray-800 text-sm focus:ring-primary focus:border-primary" placeholder="30" type="number"/>
+</td>
+<td class="px-6 py-4">
+<input class="w-full h-10 px-3 rounded-lg border-dashed border-2 border-primary/40 bg-white dark:bg-gray-800 text-sm focus:ring-primary focus:border-primary" placeholder="20" type="number"/>
+</td>
+<td class="px-6 py-4">
+<input class="w-full h-10 px-3 rounded-lg border-dashed border-2 border-primary/40 bg-white dark:bg-gray-800 text-sm focus:ring-primary focus:border-primary" placeholder="50" type="number"/>
+</td>
+<td class="px-6 py-4">
+<div class="h-10 flex items-center px-4 rounded-lg bg-[#f0f2f4] dark:bg-gray-800 text-[#617589] font-black italic">--</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-gray-100 text-gray-400 dark:bg-gray-800 dark:text-gray-500 font-bold text-sm">N/A</span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-[#617589] hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit_note</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Footer Help & Shortcuts -->
+<div class="flex flex-col md:flex-row justify-between items-center bg-primary/5 dark:bg-primary/10 p-6 rounded-xl border border-primary/20 gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">keyboard</span>
+<div class="text-sm text-[#111418] dark:text-white">
+<span class="font-bold">Keyboard Shortcuts:</span>
+<span class="mx-2 bg-white dark:bg-gray-800 px-1.5 py-0.5 rounded border border-[#dbe0e6] dark:border-gray-700">Tab</span> to move next, 
+                                <span class="mx-2 bg-white dark:bg-gray-800 px-1.5 py-0.5 rounded border border-[#dbe0e6] dark:border-gray-700">Enter</span> to save row.
+                            </div>
+</div>
+<div class="flex gap-4">
+<button class="text-sm font-semibold text-primary hover:underline">Download Grading Policy</button>
+<button class="text-sm font-semibold text-primary hover:underline">Report Technical Issue</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<!-- Floating Action Button for Mobile -->
+<button class="lg:hidden fixed bottom-6 right-6 size-14 rounded-full bg-primary text-white shadow-2xl flex items-center justify-center z-50">
+<span class="material-symbols-outlined text-3xl">save</span>
+</button>
+<script>
+    async function submitResults(results) {
+        try {
+            const response = await fetch('/api/results', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(results)
+            });
+            if (!response.ok) {
+                return null;
+            }
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    async function fetchResultsByStudent(studentId) {
+        try {
+            const response = await fetch('/api/results/' + encodeURIComponent(studentId));
+            if (!response.ok) {
+                return null;
+            }
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            return null;
+        }
+    }
+</script>
+</body></html>

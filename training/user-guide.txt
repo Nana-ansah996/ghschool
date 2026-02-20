@@ -1,0 +1,435 @@
+===========================================
+EDUMANAGE GHANA - USER GUIDE
+School Management System
+===========================================
+
+TABLE OF CONTENTS
+1. Getting Started
+2. Admin User Guide
+3. Teacher User Guide
+4. Accountant User Guide
+5. Common Tasks
+6. Troubleshooting
+7. Support Information
+
+===========================================
+1. GETTING STARTED
+===========================================
+
+1.1 ACCESSING THE SYSTEM
+- Open web browser (Chrome, Firefox, Safari, Edge)
+- Navigate to: https://school.yourdomain.gh
+- You will be redirected to the login page
+
+1.2 LOGGING IN
+- Enter your username
+- Enter your password
+- Click "Login" button
+- You will be redirected to your dashboard based on your role
+
+1.3 FIRST TIME LOGIN
+- Use the credentials provided by your system administrator
+- You will be prompted to change your password (if configured)
+- Contact admin if you forgot your password
+
+1.4 NAVIGATING THE SYSTEM
+- Top navigation bar: Access main modules
+- Sidebar (if visible): Quick access to features
+- Dashboard: Overview of key information
+- Logout: Click your username > Logout
+
+===========================================
+2. ADMIN USER GUIDE
+===========================================
+
+2.1 DASHBOARD
+The admin dashboard shows:
+- Total active students, teachers, classes
+- Recent activities
+- Fee collection statistics
+- Attendance trends
+- System alerts
+
+2.2 STUDENT MANAGEMENT
+
+Adding a New Student:
+1. Click "Students" in navigation
+2. Click "Add Student" button
+3. Fill in required information:
+   - Student ID (auto-generated or manual)
+   - First Name, Last Name
+   - Date of Birth
+   - Gender
+   - Class
+   - Guardian Information (name, phone, relationship)
+   - Enrollment Date
+4. Click "Save Student"
+
+Viewing/Editing Students:
+1. Go to "Students" page
+2. Search by name or student ID
+3. Click on student name to view details
+4. Click "Edit" to update information
+5. Click "Save Changes"
+
+Deleting Students:
+1. Find the student
+2. Click "Delete" button
+3. Confirm deletion (Warning: This cannot be undone)
+
+2.3 TEACHER MANAGEMENT
+
+Adding Teachers:
+1. Click "Teachers" in navigation
+2. Click "Add Teacher" button
+3. Fill in:
+   - Staff ID
+   - Name
+   - Phone, Email
+   - Qualification
+   - Hire Date
+4. Optionally create user account with login credentials
+5. Click "Save Teacher"
+
+Assigning Teachers to Classes:
+1. Go to teacher details
+2. Click "Assign Class/Subject"
+3. Select class and subject
+4. Click "Assign"
+
+2.4 CLASS MANAGEMENT
+
+Creating Classes:
+1. Click "Classes" in navigation
+2. Click "Add Class" button
+3. Enter:
+   - Class Name (e.g., "Basic 1")
+   - Description
+   - Capacity (max students)
+4. Click "Save Class"
+
+Assigning Subjects:
+1. Go to class details
+2. Click "Add Subject"
+3. Select subject from list
+4. Click "Assign"
+
+2.5 FEE MANAGEMENT
+
+Recording Payments:
+1. Go to student details
+2. Click "Record Payment"
+3. Enter:
+   - Amount
+   - Fee Type (Tuition, PTA, Feeding, Other)
+   - Payment Date
+   - Payment Method (Cash, Mobile Money, Bank)
+   - Reference Number
+4. Click "Save Payment"
+
+Viewing Fee Reports:
+1. Go to "Reports" > "Financial Reports"
+2. Select date range
+3. Choose report type (Summary or Detailed)
+4. Click "Generate Report"
+5. View or download as needed
+
+2.6 ATTENDANCE TRACKING
+
+Marking Attendance:
+1. Go to "Attendance"
+2. Select date and class
+3. Mark each student as Present, Absent, Late, or Excused
+4. Add remarks if needed
+5. Click "Submit Attendance"
+
+Bulk Attendance:
+1. Click "Bulk Mark" option
+2. Select "Mark All Present" or "Mark All Absent"
+3. Manually change individual entries as needed
+4. Submit
+
+2.7 ASSESSMENTS & GRADES
+
+Recording Assessments:
+1. Go to "Assessments"
+2. Click "Add Assessment"
+3. Select:
+   - Student
+   - Subject
+   - Assessment Type (Class Work, Test, Exam)
+   - Score and Max Score
+   - Term and Academic Year
+4. Click "Save"
+
+Bulk Assessment Entry:
+1. Click "Bulk Create"
+2. Upload CSV file with format:
+   student_id, subject_id, assessment_type, score, max_score
+3. Review preview
+4. Click "Import"
+
+2.8 PROMOTIONS
+
+Promoting Students:
+1. Go to "Promotions"
+2. Select academic year and from/to classes
+3. Click "Check Eligibility" to see qualified students
+4. Select students to promote
+5. Click "Promote Selected"
+
+Bulk Promotion:
+1. Select entire class
+2. Choose destination class
+3. Set promotion criteria (if needed)
+4. Click "Bulk Promote"
+
+2.9 REPORTS & ANALYTICS
+
+Available Reports:
+- Comprehensive School Report
+- Student Performance Reports
+- Financial Summary Reports
+- Attendance Reports
+- Teacher Workload Reports
+- Academic Summary Reports
+
+Generating Reports:
+1. Go to "Reports & Analytics"
+2. Select report type
+3. Choose filters (date, class, term, etc.)
+4. Click "Generate Report"
+5. View on screen or download
+
+2.10 SYSTEM SETTINGS
+
+Managing Users:
+1. Access through admin dashboard
+2. Add/edit/deactivate user accounts
+3. Assign roles and permissions
+
+===========================================
+3. TEACHER USER GUIDE
+===========================================
+
+3.1 TEACHER DASHBOARD
+Shows:
+- Your assigned classes
+- Today's schedule
+- Recent attendance records
+- Pending assessments
+
+3.2 VIEWING YOUR CLASSES
+1. Click "Classes" or view from dashboard
+2. See list of classes assigned to you
+3. Click on class to see students
+
+3.3 MARKING ATTENDANCE
+1. Go to "Attendance"
+2. Your assigned classes will be shown
+3. Select date and class
+4. Mark attendance for each student
+5. Submit
+
+3.4 RECORDING ASSESSMENTS
+1. Go to "Assessments"
+2. Select your class and subject
+3. Enter scores for students
+4. Save assessments
+
+3.5 VIEWING STUDENT INFORMATION
+1. Click on student name from class list
+2. View student details, attendance history, grades
+3. Cannot edit student personal information (admin only)
+
+3.6 GENERATING REPORTS
+1. Go to "Reports"
+2. Generate:
+   - Class performance reports
+   - Student report cards
+   - Attendance reports for your classes
+
+===========================================
+4. ACCOUNTANT USER GUIDE
+===========================================
+
+4.1 ACCOUNTANT DASHBOARD
+Shows:
+- Today's collections
+- Outstanding fees
+- Recent transactions
+- Financial summary
+
+4.2 RECORDING FEE PAYMENTS
+1. Search for student by name or ID
+2. Click "Record Payment"
+3. Enter payment details
+4. Generate receipt
+
+4.3 VIEWING FEE BALANCES
+1. Go to "Students" or "Fees"
+2. View student's fee balance
+3. See payment history
+
+4.4 GENERATING FINANCIAL REPORTS
+1. Go to "Reports" > "Financial"
+2. Select:
+   - Report type (Summary, Detailed, Defaulters)
+   - Date range
+   - Class (optional)
+3. Generate and download
+
+4.5 MANAGING DEFAULTERS
+1. Go to "Fees" > "Defaulters Report"
+2. View list of students with outstanding balances
+3. Filter by class or amount
+4. Export list for follow-up
+
+===========================================
+5. COMMON TASKS
+===========================================
+
+5.1 SEARCHING
+- Use search box at top of pages
+- Search by: Name, ID, Phone, Email
+- Results appear as you type
+
+5.2 FILTERING DATA
+- Use dropdown filters (Status, Class, Date, etc.)
+- Click "Apply Filter"
+- Click "Clear" to reset
+
+5.3 EXPORTING DATA
+- Most reports have "Download" button
+- Choose format (usually JSON/print view)
+- Use browser print function for PDF
+
+5.4 PAGINATION
+- Use page numbers at bottom of tables
+- Click "Next" or "Previous"
+- Change items per page (if available)
+
+5.5 CHANGING YOUR PASSWORD
+1. Click your username in top right
+2. Select "Profile" or "Settings"
+3. Click "Change Password"
+4. Enter current password
+5. Enter new password twice
+6. Click "Update Password"
+
+===========================================
+6. TROUBLESHOOTING
+===========================================
+
+6.1 CANNOT LOGIN
+- Check username and password spelling
+- Ensure CAPS LOCK is off
+- Clear browser cache and cookies
+- Try different browser
+- Contact admin to reset password
+
+6.2 PAGE NOT LOADING
+- Check internet connection
+- Refresh the page (F5 or Ctrl+R)
+- Clear browser cache
+- Try different browser
+- Contact IT support if persists
+
+6.3 DATA NOT SAVING
+- Ensure all required fields are filled
+- Check for error messages in red
+- Verify data format (dates, phone numbers, etc.)
+- Try again after a few minutes
+- Contact support if issue continues
+
+6.4 CANNOT FIND STUDENT/TEACHER
+- Check spelling in search
+- Try searching by ID number
+- Check if record was deleted
+- Contact admin to verify
+
+6.5 REPORT NOT GENERATING
+- Check date range is valid
+- Ensure data exists for selected filters
+- Try simpler filter criteria
+- Refresh page and try again
+- Contact support with screenshot
+
+6.6 SLOW PERFORMANCE
+- Close unused browser tabs
+- Clear browser cache
+- Check internet speed
+- Try during off-peak hours
+- Contact IT if problem persists
+
+===========================================
+7. SUPPORT INFORMATION
+===========================================
+
+7.1 GETTING HELP
+- Email: support@school.yourdomain.gh
+- Phone: [School IT Support Number]
+- Office Hours: Monday-Friday, 8:00 AM - 5:00 PM
+
+7.2 REPORTING BUGS
+When reporting issues, provide:
+- Your username and role
+- What you were trying to do
+- Error message (screenshot if possible)
+- Steps to reproduce the problem
+- Browser and device information
+
+7.3 TRAINING SESSIONS
+- New user training: Contact admin
+- Refresher training: Scheduled quarterly
+- One-on-one support: By appointment
+
+7.4 SYSTEM MAINTENANCE
+- Scheduled maintenance: Communicated in advance
+- System may be unavailable during updates
+- Check announcements for planned downtime
+
+7.5 DATA BACKUP
+- System backed up daily
+- In case of data loss, contact admin immediately
+- Keep manual backup of critical information
+
+===========================================
+BEST PRACTICES
+===========================================
+
+1. Log out when finished
+2. Do not share your password
+3. Double-check data before saving
+4. Save work frequently
+5. Report suspicious activity
+6. Keep student information confidential
+7. Use strong passwords
+8. Access system only from secure networks
+9. Verify payment amounts before recording
+10. Review reports regularly for accuracy
+
+===========================================
+KEYBOARD SHORTCUTS (if applicable)
+===========================================
+
+- Ctrl + S: Save form
+- Ctrl + F: Search/Find
+- Esc: Close modal/popup
+- Tab: Move to next field
+- Shift + Tab: Move to previous field
+
+===========================================
+SYSTEM REQUIREMENTS
+===========================================
+
+- Modern web browser (Chrome 90+, Firefox 88+, Safari 14+, Edge 90+)
+- Internet connection (minimum 1 Mbps)
+- Screen resolution: 1024x768 or higher
+- JavaScript enabled
+- Cookies enabled
+
+===========================================
+END OF USER GUIDE
+Version 1.0 - January 2026
+===========================================

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Profile View - Ghana School Manager</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Lexend', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen">
+<div class="flex flex-col min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#f0f2f4] dark:border-gray-800 bg-white dark:bg-gray-900 px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8 flex items-center justify-center bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">school</span>
+</div>
+<h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] font-display">Ghana School Manager</h2>
+</div>
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-[#617589] dark:text-gray-400 text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary pb-1" href="#">Students</a>
+<a class="text-[#617589] dark:text-gray-400 text-sm font-medium hover:text-primary transition-colors" href="#">Teachers</a>
+<a class="text-[#617589] dark:text-gray-400 text-sm font-medium hover:text-primary transition-colors" href="#">Finance</a>
+<a class="text-[#617589] dark:text-gray-400 text-sm font-medium hover:text-primary transition-colors" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-6">
+<label class="hidden lg:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#617589] flex border-none bg-background-light dark:bg-gray-800 items-center justify-center pl-4 rounded-l-lg">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-background-light dark:bg-gray-800 text-[#111418] dark:text-white focus:ring-0 h-full placeholder:text-[#617589] px-4 rounded-r-lg pl-2 text-sm font-normal" placeholder="Search students..." value=""/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-background-light dark:bg-gray-800 text-[#111418] dark:text-white hover:bg-gray-200 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-background-light dark:bg-gray-800 text-[#111418] dark:text-white hover:bg-gray-200 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="Admin user profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDl1wgAApL3LVjpO6W1oaGrjky84bwjxx59fTNw8a7oGkBBGEg11w7Ehg3wvPt74mag03uvaD2v7ammqO29hrNomlhL7Rlz9UIyRqWOyLkEj1Ps0b1fFod2KHL2HS6jIPrFFk4oVoIfkNEs-DEgezlfD96WkkTl4vAKpJ4rDKY7d9HDvF5ISRAQueYpsckjmvmuWbWf3ZCmJ1zwyKdy9jCq39-5q_Vs7l9LzMJagScSvsbghgDTqKomeu0pCqkjLZp_P9Guejnxca--");'></div>
+</div>
+</header>
+<div class="flex-1 flex w-full max-w-[1440px] mx-auto">
+<!-- Side Navigation (Left) -->
+<aside class="hidden xl:flex w-72 flex-col border-r border-[#f0f2f4] dark:border-gray-800 bg-white dark:bg-gray-900 p-6 gap-8">
+<div class="flex flex-col gap-2">
+<h1 class="text-[#111418] dark:text-white text-base font-bold font-display px-3">Main Menu</h1>
+<p class="text-[#617589] text-xs font-semibold uppercase tracking-wider px-3 mb-2">School Management</p>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-[#617589] dark:text-gray-400 hover:bg-background-light dark:hover:bg-gray-800 transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg bg-primary/10 text-primary border-l-4 border-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<p class="text-sm font-bold">Student Directory</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-[#617589] dark:text-gray-400 hover:bg-background-light dark:hover:bg-gray-800 transition-all" href="#">
+<span class="material-symbols-outlined">school</span>
+<p class="text-sm font-medium">Academic Records</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-[#617589] dark:text-gray-400 hover:bg-background-light dark:hover:bg-gray-800 transition-all" href="#">
+<span class="material-symbols-outlined">payments</span>
+<p class="text-sm font-medium">Fee Management</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-[#617589] dark:text-gray-400 hover:bg-background-light dark:hover:bg-gray-800 transition-all" href="#">
+<span class="material-symbols-outlined">event_available</span>
+<p class="text-sm font-medium">Attendance</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-[#617589] dark:text-gray-400 hover:bg-background-light dark:hover:bg-gray-800 transition-all" href="#">
+<span class="material-symbols-outlined">description</span>
+<p class="text-sm font-medium">Report Cards</p>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-4 bg-background-light dark:bg-gray-800 p-4 rounded-xl">
+<p class="text-xs text-[#617589] font-medium leading-relaxed italic">"Education is the most powerful weapon which you can use to change the world."</p>
+<p class="text-xs text-[#111418] dark:text-white font-bold">— Nelson Mandela</p>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 bg-background-light dark:bg-background-dark pb-10">
+<!-- Breadcrumbs -->
+<nav class="flex flex-wrap items-center gap-2 px-8 py-6">
+<a class="text-[#617589] dark:text-gray-400 text-sm font-medium hover:text-primary" href="#">Home</a>
+<span class="text-[#dbe0e6] dark:text-gray-700 font-bold">/</span>
+<a class="text-[#617589] dark:text-gray-400 text-sm font-medium hover:text-primary" href="#">Students</a>
+<span class="text-[#dbe0e6] dark:text-gray-700 font-bold">/</span>
+<span class="text-primary text-sm font-bold">Student Profile</span>
+</nav>
+<!-- Profile Header -->
+<div class="px-8 pb-6">
+<div class="bg-white dark:bg-gray-900 rounded-xl p-6 shadow-sm border border-[#f0f2f4] dark:border-gray-800">
+<div class="flex flex-col @[520px]:flex-row @[520px]:justify-between @[520px]:items-center gap-6">
+<div class="flex gap-6 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full min-h-24 w-24 ring-4 ring-primary/10" data-alt="Student portrait of Kwame Mensah" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBvRwaJcyuUpkaMDys6gUuc1erCmXHDMNKyjKn-bu4LhjkjSDNMO7BeXIhz1XBk8ocMFTWZ58t5eqbGWDvjC_nybNwjIrvAEXx2CVJ-z6ZlWk4K4LKpcZwefCWyFEvOuQpx9FdtIE5lrHwKPb9j8JgGJu3Lo1xl6ci9QcsWzHSoRzPLLbU5JaZJ2QiVKjxqIWFOWiiYYn07abXTfrN7GZd43PYg1tQy_5q2safpjEDHjO4XYqiL4svnbkcHJ7luyEqM_4o_92bPw7sx");'></div>
+<div class="flex flex-col gap-1">
+<h1 class="text-[#111418] dark:text-white text-3xl font-bold leading-tight tracking-tight font-display">Kwame Mensah</h1>
+<div class="flex items-center gap-3">
+<p class="text-primary text-sm font-bold bg-primary/10 px-2 py-0.5 rounded">STU-2023-0045</p>
+<span class="text-[#dbe0e6] font-light">|</span>
+<p class="text-[#617589] dark:text-gray-400 text-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">class</span> Grade 5 Blue
+                                        </p>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="size-2 bg-green-500 rounded-full animate-pulse"></span>
+<p class="text-green-600 text-sm font-bold uppercase tracking-wider">Currently Enrolled</p>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-background-light dark:bg-gray-800 text-[#111418] dark:text-white text-sm font-bold border border-[#dbe0e6] dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+<span>Edit Profile</span>
+</button>
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-6 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+<span class="material-symbols-outlined text-[20px]">print</span>
+<span>Print Report</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Tabs Navigation -->
+<div class="px-8 pb-6">
+<div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-[#f0f2f4] dark:border-gray-800 overflow-hidden">
+<div class="border-b border-[#f0f2f4] dark:border-gray-800 px-6 flex gap-10">
+<a class="flex flex-col items-center justify-center border-b-4 border-primary text-primary py-5" href="#">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<p class="text-sm font-bold tracking-[0.015em]">Personal Info</p>
+</div>
+</a>
+<a class="flex flex-col items-center justify-center border-b-4 border-transparent text-[#617589] dark:text-gray-400 py-5 hover:text-primary transition-colors" href="#">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<p class="text-sm font-bold tracking-[0.015em]">Academic Record</p>
+</div>
+</a>
+<a class="flex flex-col items-center justify-center border-b-4 border-transparent text-[#617589] dark:text-gray-400 py-5 hover:text-primary transition-colors" href="#">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<p class="text-sm font-bold tracking-[0.015em]">Fee History</p>
+</div>
+</a>
+</div>
+<!-- Tab Content: Personal Info -->
+<div class="p-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10">
+<!-- Student Details -->
+<div class="flex flex-col gap-6">
+<h3 class="text-lg font-bold text-[#111418] dark:text-white flex items-center gap-2 border-b border-background-light dark:border-gray-800 pb-2">
+<span class="material-symbols-outlined text-primary">badge</span> Basic Details
+                                    </h3>
+<div class="space-y-4">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-[#617589] dark:text-gray-500 uppercase tracking-wide">Full Name</span>
+<p class="text-[#111418] dark:text-white font-medium">Kwame Mensah</p>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-[#617589] dark:text-gray-500 uppercase tracking-wide">Date of Birth</span>
+<p class="text-[#111418] dark:text-white font-medium">12th May 2013 (11 years)</p>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-[#617589] dark:text-gray-500 uppercase tracking-wide">Gender</span>
+<p class="text-[#111418] dark:text-white font-medium">Male</p>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-[#617589] dark:text-gray-500 uppercase tracking-wide">Religious Affiliation</span>
+<p class="text-[#111418] dark:text-white font-medium">Christian</p>
+</div>
+</div>
+</div>
+<!-- Contact & Location -->
+<div class="flex flex-col gap-6">
+<h3 class="text-lg font-bold text-[#111418] dark:text-white flex items-center gap-2 border-b border-background-light dark:border-gray-800 pb-2">
+<span class="material-symbols-outlined text-primary">location_on</span> Contact &amp; Address
+                                    </h3>
+<div class="space-y-4">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-[#617589] dark:text-gray-500 uppercase tracking-wide">Home Address</span>
+<p class="text-[#111418] dark:text-white font-medium leading-relaxed">House No. 45, Near Apostolic Church,<br/>Madina Estate, Accra</p>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-[#617589] dark:text-gray-500 uppercase tracking-wide">Digital Address (GPS)</span>
+<p class="text-[#111418] dark:text-white font-medium">GA-123-4567</p>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-[#617589] dark:text-gray-500 uppercase tracking-wide">Primary Language</span>
+<p class="text-[#111418] dark:text-white font-medium">English, Twi</p>
+</div>
+</div>
+</div>
+<!-- Emergency Contact -->
+<div class="flex flex-col gap-6 bg-primary/5 dark:bg-primary/10 p-5 rounded-xl border border-primary/10">
+<h3 class="text-lg font-bold text-primary flex items-center gap-2 border-b border-primary/10 pb-2">
+<span class="material-symbols-outlined">emergency</span> Emergency Contact
+                                    </h3>
+<div class="space-y-4">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-primary/60 dark:text-primary/40 uppercase tracking-wide">Guardian Name</span>
+<p class="text-[#111418] dark:text-white font-bold">Mr. Kofi Mensah</p>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-primary/60 dark:text-primary/40 uppercase tracking-wide">Relationship</span>
+<p class="text-[#111418] dark:text-white font-medium">Father</p>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-primary/60 dark:text-primary/40 uppercase tracking-wide">Phone Number</span>
+<p class="text-primary text-lg font-bold underline">+233 24 123 4567</p>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-primary/60 dark:text-primary/40 uppercase tracking-wide">Occupation</span>
+<p class="text-[#111418] dark:text-white font-medium">Civil Servant</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Additional Notes -->
+<div class="mt-12 p-5 bg-background-light dark:bg-gray-800 rounded-xl">
+<h4 class="text-sm font-bold text-[#111418] dark:text-white mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">sticky_note_2</span> Admin Notes
+                                </h4>
+<p class="text-sm text-[#617589] dark:text-gray-400 leading-relaxed">
+                                    Kwame shows great interest in Mathematics. He is part of the school's football team. Requires extra time for reading exercises as noted in previous term reports.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Statistics Section (Bottom Row) -->
+<div class="px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white dark:bg-gray-900 p-6 rounded-xl border border-[#f0f2f4] dark:border-gray-800 shadow-sm flex items-center gap-4">
+<div class="size-12 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined">grade</span>
+</div>
+<div>
+<p class="text-xs font-bold text-[#617589] dark:text-gray-500 uppercase">Current GPA</p>
+<p class="text-xl font-bold text-[#111418] dark:text-white">3.8 / 4.0</p>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-900 p-6 rounded-xl border border-[#f0f2f4] dark:border-gray-800 shadow-sm flex items-center gap-4">
+<div class="size-12 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<div>
+<p class="text-xs font-bold text-[#617589] dark:text-gray-500 uppercase">Attendance Rate</p>
+<p class="text-xl font-bold text-[#111418] dark:text-white">96%</p>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-900 p-6 rounded-xl border border-[#f0f2f4] dark:border-gray-800 shadow-sm flex items-center gap-4">
+<div class="size-12 rounded-full bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<div>
+<p class="text-xs font-bold text-[#617589] dark:text-gray-500 uppercase">Fees Balance</p>
+<p class="text-xl font-bold text-orange-600">GH₵ 450.00</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<script>
+    async function fetchStudentProfile(studentId) {
+        try {
+            const response = await fetch('/api/students/' + encodeURIComponent(studentId));
+            if (!response.ok) {
+                return null;
+            }
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    async function fetchStudentFeesSummary(studentId) {
+        try {
+            const response = await fetch('/api/fees/' + encodeURIComponent(studentId));
+            if (!response.ok) {
+                return null;
+            }
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    async function fetchStudentResultsSummary(studentId) {
+        try {
+            const response = await fetch('/api/results/' + encodeURIComponent(studentId));
+            if (!response.ok) {
+                return null;
+            }
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            return null;
+        }
+    }
+</script>
+</div>
+</div>
+</body></html>

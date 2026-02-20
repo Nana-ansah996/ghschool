@@ -1,0 +1,270 @@
+# Production Deployment Checklist
+
+## Pre-Deployment Tasks
+
+### 1. Code & Configuration
+- [ ] All code committed to version control
+- [ ] Production configuration file created (database.prod.php)
+- [ ] Environment variables set correctly
+- [ ] Debug mode disabled (APP_DEBUG = false)
+- [ ] Error logging configured
+- [ ] Database credentials updated for production
+- [ ] Strong passwords set for all accounts
+- [ ] API keys and secrets secured
+
+### 2. Database
+- [ ] Production database created
+- [ ] Database user with appropriate permissions created
+- [ ] Schema.sql executed on production database
+- [ ] Default admin user created
+- [ ] Sample data removed (if any)
+- [ ] Database backup configured
+- [ ] Foreign key constraints verified
+- [ ] Indexes optimized
+
+### 3. Server Requirements
+- [ ] PHP 7.4 or higher installed
+- [ ] MySQL 5.7 or higher installed
+- [ ] Apache/Nginx web server configured
+- [ ] SSL certificate installed
+- [ ] HTTPS enforced
+- [ ] mod_rewrite enabled (Apache)
+- [ ] PHP extensions: mysqli, mbstring, json, session
+- [ ] File permissions set correctly (755 for directories, 644 for files)
+- [ ] Upload directory writable (chmod 755)
+- [ ] Logs directory writable (chmod 755)
+
+### 4. Security
+- [ ] SQL injection protection verified (prepared statements)
+- [ ] XSS protection implemented (htmlspecialchars)
+- [ ] CSRF tokens implemented
+- [ ] Password hashing verified (password_hash)
+- [ ] Session security configured
+- [ ] Input validation on all forms
+- [ ] File upload restrictions in place
+- [ ] Rate limiting configured
+- [ ] Security headers configured (.htaccess)
+
+### 5. Testing
+- [ ] All API endpoints tested
+- [ ] User authentication tested
+- [ ] Role-based access control tested
+- [ ] Form submissions tested
+- [ ] File uploads tested
+- [ ] Reports generation tested
+- [ ] Mobile responsiveness verified
+- [ ] Cross-browser compatibility checked
+- [ ] Performance benchmarks met
+- [ ] Integration tests passed
+
+### 6. Documentation
+- [ ] User manual created
+- [ ] Admin guide created
+- [ ] API documentation available
+- [ ] Troubleshooting guide created
+- [ ] Installation instructions documented
+- [ ] Backup procedures documented
+- [ ] Recovery procedures documented
+
+## Deployment Steps
+
+### Step 1: Backup Current System (if upgrading)
+```bash
+# Backup database
+mysqldump -u username -p database_name > backup_$(date +%Y%m%d_%H%M%S).sql
+
+# Backup files
+tar -czf backup_files_$(date +%Y%m%d_%H%M%S).tar.gz /path/to/ghschool
+```
+
+### Step 2: Upload Files
+```bash
+# Using FTP/SFTP or Git
+# Upload all files to production server
+# Exclude: .git, node_modules, tests, stitch_admin_dashboard
+```
+
+### Step 3: Configure Production Environment
+```bash
+# Copy production config
+cp config/database.prod.php config/database.php
+
+# Set correct permissions
+chmod 755 -R /path/to/ghschool
+chmod 644 /path/to/ghschool/config/*.php
+chmod 755 /path/to/ghschool/uploads
+chmod 755 /path/to/ghschool/logs
+```
+
+### Step 4: Database Setup
+```bash
+# Create production database
+mysql -u root -p
+CREATE DATABASE ghschool_prod CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'ghschool_user'@'localhost' IDENTIFIED BY 'STRONG_PASSWORD';
+GRANT ALL PRIVILEGES ON ghschool_prod.* TO 'ghschool_user'@'localhost';
+FLUSH PRIVILEGES;
+EXIT;
+
+# Import schema
+mysql -u ghschool_user -p ghschool_prod < sql/schema.sql
+```
+
+### Step 5: Verify Installation
+- [ ] Access homepage (redirects to login)
+- [ ] Login with admin credentials
+- [ ] Navigate through all pages
+- [ ] Test student creation
+- [ ] Test teacher creation
+- [ ] Test fee payment recording
+- [ ] Generate a report
+- [ ] Check error logs
+
+### Step 6: Configure Web Server
+
+#### Apache (.htaccess)
+```apache
+# Force HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Security Headers
+Header set X-Content-Type-Options "nosniff"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set X-XSS-Protection "1; mode=block"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+# Disable directory listing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "^(database\.php|\.env|composer\.json|package\.json)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+```
+
+#### Nginx Configuration
+```nginx
+server {
+    listen 80;
+    server_name school.yourdomain.gh;
+    return 301 https://$server_name$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name school.yourdomain.gh;
+    root /var/www/ghschool;
+    index index.php;
+
+    ssl_certificate /path/to/certificate.crt;
+    ssl_certificate_key /path/to/private.key;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+
+    location ~ /\.(?!well-known).* {
+        deny all;
+    }
+}
+```
+
+## Post-Deployment Tasks
+
+### Immediate (Within 24 hours)
+- [ ] Monitor error logs
+- [ ] Check application performance
+- [ ] Verify all features working
+- [ ] Test backup system
+- [ ] Monitor database connections
+- [ ] Check disk space usage
+- [ ] Verify email notifications (if configured)
+
+### Within First Week
+- [ ] Gather user feedback
+- [ ] Monitor system usage patterns
+- [ ] Check for security alerts
+- [ ] Review and optimize slow queries
+- [ ] Verify backup integrity
+- [ ] Update documentation based on issues
+- [ ] Schedule training sessions
+
+### Ongoing
+- [ ] Daily: Check error logs
+- [ ] Daily: Monitor system performance
+- [ ] Weekly: Review security logs
+- [ ] Weekly: Test backup restoration
+- [ ] Monthly: Update dependencies
+- [ ] Monthly: Security audit
+- [ ] Quarterly: Performance optimization
+
+## Rollback Plan
+
+### Quick Rollback (If Critical Issues Found)
+```bash
+# 1. Switch to maintenance mode
+# Create maintenance.html in root
+
+# 2. Restore database backup
+mysql -u ghschool_user -p ghschool_prod < backup_YYYYMMDD_HHMMSS.sql
+
+# 3. Restore previous code version
+cd /path/to/ghschool
+git checkout previous-stable-tag
+# OR restore from backup
+tar -xzf backup_files_YYYYMMDD_HHMMSS.tar.gz
+
+# 4. Clear cache and sessions
+rm -rf /path/to/sessions/*
+
+# 5. Verify rollback
+# Test critical functions
+
+# 6. Remove maintenance mode
+```
+
+### Partial Rollback (Specific Features)
+```bash
+# Revert specific files/modules
+git checkout previous-version -- api/module-name/
+
+# Restart services
+systemctl restart php7.4-fpm
+systemctl restart apache2
+```
+
+## Emergency Contacts
+- System Administrator: [Name] - [Phone] - [Email]
+- Database Administrator: [Name] - [Phone] - [Email]
+- Hosting Support: [Provider] - [Phone] - [Support Portal]
+- Developer: [Name] - [Phone] - [Email]
+
+## Success Criteria
+- [ ] All core features operational
+- [ ] No critical errors in logs
+- [ ] Page load time < 3 seconds
+- [ ] Database queries optimized
+- [ ] User login successful
+- [ ] Reports generate correctly
+- [ ] Mobile interface functional
+- [ ] Backup system operational
+- [ ] SSL certificate valid
+- [ ] Zero downtime during deployment
+
+## Notes
+- Deployment Date: _______________
+- Deployed By: _______________
+- Database Backup Location: _______________
+- Files Backup Location: _______________
+- Issues Encountered: _______________
+- Resolution: _______________

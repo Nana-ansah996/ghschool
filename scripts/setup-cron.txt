@@ -1,0 +1,85 @@
+############################################
+# CRON JOBS SETUP
+# EduManage Ghana School Management System
+############################################
+
+# To edit cron jobs, run:
+# crontab -e
+
+# Add the following lines to your crontab:
+
+# Database Backup - Daily at 2:00 AM
+0 2 * * * /var/www/ghschool/scripts/backup-database.sh >> /var/log/ghschool/cron.log 2>&1
+
+# Files Backup - Weekly on Sunday at 3:00 AM
+0 3 * * 0 /var/www/ghschool/scripts/backup-files.sh >> /var/log/ghschool/cron.log 2>&1
+
+# System Monitoring - Every 15 minutes
+*/15 * * * * /var/www/ghschool/scripts/monitor-system.sh >> /var/log/ghschool/cron.log 2>&1
+
+# Clean up old logs - Daily at 4:00 AM
+0 4 * * * find /var/log/ghschool/*.log -mtime +30 -delete
+
+# Clean up old session files - Daily at 5:00 AM
+0 5 * * * find /var/lib/php/sessions -name 'sess_*' -mtime +7 -delete
+
+############################################
+# CRON SCHEDULE EXPLANATION
+############################################
+
+# Format: minute hour day month weekday command
+# 
+# minute:   0-59
+# hour:     0-23
+# day:      1-31
+# month:    1-12
+# weekday:  0-7 (0 and 7 are Sunday)
+#
+# Special characters:
+# *   - any value
+# ,   - value list separator
+# -   - range of values
+# /   - step values
+
+############################################
+# EXAMPLES
+############################################
+
+# Every 5 minutes:
+# */5 * * * * command
+
+# Every hour:
+# 0 * * * * command
+
+# Every day at midnight:
+# 0 0 * * * command
+
+# Every Monday at 9 AM:
+# 0 9 * * 1 command
+
+# First day of month at 6 AM:
+# 0 6 1 * * command
+
+############################################
+# IMPORTANT NOTES
+############################################
+
+1. Make scripts executable:
+   chmod +x /var/www/ghschool/scripts/*.sh
+
+2. Update database passwords in scripts
+
+3. Test scripts manually before adding to cron:
+   /var/www/ghschool/scripts/backup-database.sh
+
+4. Check cron logs:
+   tail -f /var/log/ghschool/cron.log
+
+5. Ensure log directory exists:
+   mkdir -p /var/log/ghschool
+
+6. Set correct permissions:
+   chown -R www-data:www-data /var/log/ghschool
+   chmod 755 /var/log/ghschool
+
+############################################

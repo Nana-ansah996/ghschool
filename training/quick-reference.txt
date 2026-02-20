@@ -1,0 +1,180 @@
+===========================================
+EDUMANAGE GHANA - QUICK REFERENCE GUIDE
+===========================================
+
+ADMIN QUICK REFERENCE
+===========================================
+
+ADD NEW STUDENT
+Dashboard > Students > Add Student > Fill Form > Save
+
+ADD NEW TEACHER
+Dashboard > Teachers > Add Teacher > Fill Form > Save
+
+RECORD FEE PAYMENT
+Students > Search Student > Record Payment > Enter Details > Save
+
+MARK ATTENDANCE
+Attendance > Select Date & Class > Mark Students > Submit
+
+RECORD GRADES
+Assessments > Add Assessment > Select Student/Subject > Enter Score > Save
+
+PROMOTE STUDENTS
+Promotions > Select Year/Class > Check Eligibility > Select Students > Promote
+
+GENERATE REPORT
+Reports > Select Report Type > Choose Filters > Generate
+
+ASSIGN TEACHER TO CLASS
+Teachers > Select Teacher > Assign Class/Subject > Save
+
+===========================================
+
+TEACHER QUICK REFERENCE
+===========================================
+
+MARK ATTENDANCE FOR MY CLASS
+Attendance > Select My Class > Select Date > Mark Students > Submit
+
+RECORD STUDENT GRADES
+Assessments > Select Class > Select Subject > Enter Scores > Save
+
+VIEW STUDENT INFORMATION
+Classes > Select Class > Click Student Name
+
+GENERATE CLASS REPORT
+Reports > Academic Summary > Select My Class > Generate
+
+===========================================
+
+ACCOUNTANT QUICK REFERENCE
+===========================================
+
+RECORD PAYMENT
+Search Student > Record Payment > Fill Details > Save > Print Receipt
+
+VIEW OUTSTANDING FEES
+Fees > Defaulters Report > Filter by Class > View/Export
+
+GENERATE FINANCIAL REPORT
+Reports > Financial Summary > Select Date Range > Generate
+
+CHECK STUDENT BALANCE
+Search Student > View Profile > See Fee Balance
+
+===========================================
+
+COMMON SEARCHES
+===========================================
+
+Find by Student ID: Enter ID in search box
+Find by Name: Enter first or last name
+Find by Phone: Enter guardian phone number
+Find by Class: Use class filter dropdown
+
+===========================================
+
+PAYMENT TYPES
+===========================================
+
+- Tuition: Regular school fees
+- PTA: Parent-Teacher Association fees
+- Feeding: Lunch/meal fees
+- Other: Miscellaneous charges
+
+===========================================
+
+ATTENDANCE STATUS
+===========================================
+
+- Present: Student attended class
+- Absent: Student did not attend
+- Late: Student arrived late
+- Excused: Absent with permission
+
+===========================================
+
+ASSESSMENT TYPES
+===========================================
+
+- Class Work: In-class assignments
+- Homework: Take-home assignments
+- Test: Mid-term tests
+- Exam: End of term examinations
+- Project: Long-term projects
+
+===========================================
+
+PROMOTION STATUS
+===========================================
+
+- Promoted: Move to next class
+- Retained: Repeat current class
+- Graduated: Completed final year
+
+===========================================
+
+IMPORTANT PHONE NUMBERS
+===========================================
+
+IT Support: [Number]
+Admin Office: [Number]
+Accounts Office: [Number]
+Emergency: [Number]
+
+===========================================
+
+SYSTEM ACCESS HOURS
+===========================================
+
+Monday - Friday: 7:00 AM - 7:00 PM
+Saturday: 8:00 AM - 2:00 PM
+Sunday: Closed (Emergency access only)
+
+===========================================
+
+DEFAULT PASSWORDS
+===========================================
+
+IMPORTANT: Change immediately after first login!
+Default format: firstname.lastname
+Contact admin if you forgot your password
+
+===========================================
+
+TROUBLESHOOTING TIPS
+===========================================
+
+Problem: Cannot login
+Solution: Check password, clear cache, contact admin
+
+Problem: Page loading slow
+Solution: Refresh page, close other tabs, check internet
+
+Problem: Data not saving
+Solution: Check required fields, verify format, try again
+
+Problem: Cannot find record
+Solution: Check spelling, try ID search, verify not deleted
+
+Problem: Report not generating
+Solution: Verify date range, check filters, refresh page
+
+===========================================
+
+SECURITY REMINDERS
+===========================================
+
+✓ Never share your password
+✓ Log out after each session
+✓ Lock screen when away
+✓ Report suspicious activity
+✓ Use strong passwords
+✓ Access from secure networks only
+✓ Keep student data confidential
+
+===========================================
+Version 1.0 - January 2026
+For detailed instructions, see User Guide
+===========================================

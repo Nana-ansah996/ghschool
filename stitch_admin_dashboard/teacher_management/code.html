@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Teacher Management - Ghana School Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Lexend', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-[#111418] dark:text-white">
+<div class="relative flex flex-col min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#f0f2f4] dark:border-[#2a343d] bg-white dark:bg-[#1a242d] px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-[#111418] dark:text-white">
+<div class="size-8 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Ghana School Manager</h2>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-9">
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors border-b-2 border-primary pb-1" href="#">Staff</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Students</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Classes</a>
+</div>
+<div class="flex items-center gap-3 border-l border-[#f0f2f4] dark:border-[#2a343d] pl-8">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Profile</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-[#f0f2f4] dark:border-[#2a343d]" data-alt="Portrait of the school administrator" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDBULrTnwadNbmgsuIi8D48EFgvQbA364HZUb3zl69QQsUpsQyrfbz0n1Z53ZnX71LO5WNTrCD3MYlvXkMuwNjj4aKeH2AT5SjEoleKFOFKZPsNdSEqsYi2h8udvawWm_3ckYZFcSzTIZw-1eJunpSqq9GrEW8rYpeaUdhjB0rx__hnWZZe8L6cTZRQ5ytEshkv1SPV3zqeixZG4tTRwZdXAsYSvcoiP-k0kVJb4gMtmoc0QJwDFux1gBgl_-QZOCUBgHLVg-oM3p-G");'></div>
+</div>
+</div>
+</header>
+<div class="flex flex-1">
+<!-- Side Navigation Bar -->
+<aside class="w-64 flex flex-col justify-between bg-white dark:bg-[#1a242d] p-4 border-r border-[#f0f2f4] dark:border-[#2a343d] hidden lg:flex">
+<div class="flex flex-col gap-4">
+<div class="flex flex-col px-3 py-2">
+<h1 class="text-base font-medium leading-normal">Main Menu</h1>
+<p class="text-[#617589] text-sm font-normal leading-normal">School Admin Portal</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-background-light dark:hover:bg-[#24303a] transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#617589] group-hover:text-primary">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg bg-primary/10 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">badge</span>
+<p class="text-sm font-medium leading-normal">Staff Members</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-background-light dark:hover:bg-[#24303a] transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#617589] group-hover:text-primary">group</span>
+<p class="text-sm font-medium leading-normal">Student Registry</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-background-light dark:hover:bg-[#24303a] transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#617589] group-hover:text-primary">school</span>
+<p class="text-sm font-medium leading-normal">Academic Classes</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-background-light dark:hover:bg-[#24303a] transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#617589] group-hover:text-primary">calendar_today</span>
+<p class="text-sm font-medium leading-normal">Attendance</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-background-light dark:hover:bg-[#24303a] transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#617589] group-hover:text-primary">payments</span>
+<p class="text-sm font-medium leading-normal">School Fees</p>
+</a>
+</nav>
+</div>
+<div class="mt-auto pt-4 border-t border-[#f0f2f4] dark:border-[#2a343d]">
+<a class="flex items-center gap-3 px-3 py-2 text-[#617589] hover:text-[#111418] dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium">Settings</p>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col">
+<div class="max-w-[1200px] w-full mx-auto p-8">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-end gap-3 mb-8">
+<div class="flex flex-col gap-1">
+<p class="text-4xl font-black leading-tight tracking-[-0.033em]">Teacher Management</p>
+<p class="text-[#617589] text-base font-normal leading-normal">Manage and view all faculty members and teaching staff.</p>
+</div>
+<button class="flex min-w-[140px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors shadow-md">
+<span class="material-symbols-outlined">person_add</span>
+<span class="truncate">Add Teacher</span>
+</button>
+</div>
+<!-- Search and Filters -->
+<div class="bg-white dark:bg-[#1a242d] rounded-xl shadow-sm border border-[#f0f2f4] dark:border-[#2a343d] overflow-hidden mb-6">
+<div class="p-4 flex flex-col md:flex-row gap-4">
+<div class="flex-1">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#617589] flex border-none bg-background-light dark:bg-[#24303a] items-center justify-center pl-4 rounded-l-lg" data-icon="search">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#111418] dark:text-white focus:outline-0 focus:ring-0 border-none bg-background-light dark:bg-[#24303a] focus:border-none h-full placeholder:text-[#617589] px-4 rounded-l-none pl-2 text-base font-normal" placeholder="Search teacher by name, ID or subject..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex gap-3 overflow-x-auto pb-2 md:pb-0">
+<button class="flex h-12 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-background-light dark:bg-[#24303a] px-4 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<span class="text-sm font-medium">All Departments</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="flex h-12 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-background-light dark:bg-[#24303a] px-4 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<span class="text-sm font-medium">Science</span>
+</button>
+<button class="flex h-12 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-background-light dark:bg-[#24303a] px-4 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<span class="text-sm font-medium">Languages</span>
+</button>
+<button class="flex h-12 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-background-light dark:bg-[#24303a] px-4 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+<span class="text-sm font-medium">More</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Teacher Table -->
+<div class="bg-white dark:bg-[#1a242d] rounded-xl shadow-sm border border-[#f0f2f4] dark:border-[#2a343d] overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-background-light dark:bg-[#24303a] text-[#617589] text-xs font-bold uppercase tracking-wider">
+<th class="px-6 py-4">Teacher Name</th>
+<th class="px-6 py-4">ID Number</th>
+<th class="px-6 py-4">Department</th>
+<th class="px-6 py-4">Assigned Classes</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#f0f2f4] dark:divide-[#2a343d]">
+<!-- Teacher 1 -->
+<tr class="hover:bg-background-light/50 dark:hover:bg-[#24303a]/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center border border-[#f0f2f4]" data-alt="Teacher portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDVUOxa4OF1B4Rx9mqd5GUz2Xskz9VzIFKt8qyMOeiuN4WSohTVLZnduwwH1CGVDhNj1YDXtA0RMucBdhhtdGiAtkYtOIxTTq4bKcI7DKO65oVXqeKXgLnfbtmQAdXLxdtHXdIvPK3uuEz_82DLEwdKmdWTlBd6J2BtUJe_pFxE5gznhhd34_RqqU1QTUcpqv9VjZ0a9fYuDcHCo-unnfk1zlLcA-OkPWCVG1QdIYMDsvDnBElCw1yIVoCMdlUqW4cJ-asVgz0IvYVm");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold">Abena Mensah</span>
+<span class="text-xs text-[#617589]">abena.m@school.edu.gh</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-mono text-[#617589]">TCH-2024-001</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wide">Science</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-wrap gap-1">
+<span class="text-xs bg-[#f0f2f4] dark:bg-[#323d47] px-2 py-1 rounded">JHS 1</span>
+<span class="text-xs bg-[#f0f2f4] dark:bg-[#323d47] px-2 py-1 rounded">JHS 2</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5">
+<div class="size-2 rounded-full bg-green-500"></div>
+<span class="text-sm">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-background-light dark:hover:bg-[#323d47] rounded-lg transition-colors text-primary" title="Contact Teacher">
+<span class="material-symbols-outlined text-lg">call</span>
+</button>
+<button class="p-2 hover:bg-background-light dark:hover:bg-[#323d47] rounded-lg transition-colors text-[#617589]" title="Edit Details">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Teacher 2 -->
+<tr class="hover:bg-background-light/50 dark:hover:bg-[#24303a]/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center border border-[#f0f2f4]" data-alt="Teacher portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBuBqDm5ouLlpo0S5Q2oO6RCxEztq7IDTLSaI24hG_C0xPHwxmLv0V3fogCnxcvTY1UnU_zRa27FZETj-GBrJM9emKqJHE0yqjjEV5z-EJP16xaAdN4g3DhiPOvAXNZo4xue06AdgL_3oppSpNEzDqMmpYvlcWy5eDrXLOLDVIR8T-rpsWDF02NPzcijRzSGW3ghgv6ihR20MAnq2qY0fGL_cyt2ceVgszoKgRiPHpN3eOwqF2vPWUIQdM-nF62ZXWcXb4SH6RoD-3H");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold">Kofi Boateng</span>
+<span class="text-xs text-[#617589]">kofi.b@school.edu.gh</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-mono text-[#617589]">TCH-2024-042</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-xs font-bold uppercase tracking-wide">Mathematics</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-wrap gap-1">
+<span class="text-xs bg-[#f0f2f4] dark:bg-[#323d47] px-2 py-1 rounded">Primary 6</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5">
+<div class="size-2 rounded-full bg-green-500"></div>
+<span class="text-sm">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-background-light dark:hover:bg-[#323d47] rounded-lg transition-colors text-primary">
+<span class="material-symbols-outlined text-lg">call</span>
+</button>
+<button class="p-2 hover:bg-background-light dark:hover:bg-[#323d47] rounded-lg transition-colors text-[#617589]">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Teacher 3 -->
+<tr class="hover:bg-background-light/50 dark:hover:bg-[#24303a]/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center border border-[#f0f2f4]" data-alt="Teacher portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDqzxfkqpbLTSqHY7OYV2nkzw8-Lhs6HePTkAKO4TG34A8EgVBOE17jUOh7R4ON88Ns8i7zQWo9mGmJ7AwiiLzEq3DpLEVyXbbPjUxndrUQkOnxZM9PHQ2PrfAkZ8SWcKXWCBGYjl1e5764hthLaPCD2lCorlIowW-1sx6bPc6bw0Hf6qpqCSYbjKhNkzrxrv1FZRDm7i81usXEjuanFGZSggZWiNPWxcu4HP2invuU2b_CL7bbUDwzsfXhdooogxpGEFPCw34ByOF_");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold">Ama Serwaa</span>
+<span class="text-xs text-[#617589]">ama.s@school.edu.gh</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-mono text-[#617589]">TCH-2023-015</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-xs font-bold uppercase tracking-wide">Languages</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-wrap gap-1">
+<span class="text-xs bg-[#f0f2f4] dark:bg-[#323d47] px-2 py-1 rounded">JHS 1</span>
+<span class="text-xs bg-[#f0f2f4] dark:bg-[#323d47] px-2 py-1 rounded">JHS 3</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5">
+<div class="size-2 rounded-full bg-yellow-500"></div>
+<span class="text-sm">On Leave</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-background-light dark:hover:bg-[#323d47] rounded-lg transition-colors text-primary">
+<span class="material-symbols-outlined text-lg">call</span>
+</button>
+<button class="p-2 hover:bg-background-light dark:hover:bg-[#323d47] rounded-lg transition-colors text-[#617589]">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Teacher 4 -->
+<tr class="hover:bg-background-light/50 dark:hover:bg-[#24303a]/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center border border-[#f0f2f4]" data-alt="Teacher portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAaDSSqRQKBkiaPRCMbDHOdPb8XV9BNxRCZt6Ed4o5gMEK8Rw5XgZ7vSjWkDk0sar_x2FmZy_yZOCMMm7hNewtojGYvnWPI5jYdC90W2ptpsGZ7iERiEqtoxC5fOLHLLxCudCCa79KoHyXXFGxu58iXGWOhw2JbQUTvPEoJixjXK1-N06eh49tVbXS1v3vjRUA0CeC-qWaNUIW0fJJ4aFPjP_p4yFmHwUrhxNsUx0u67sBvj3X70rQaGc0ytctT9EWdDK4HkabMaEPj");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold">Kwame Owusu</span>
+<span class="text-xs text-[#617589]">kwame.o@school.edu.gh</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-mono text-[#617589]">TCH-2024-009</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 text-xs font-bold uppercase tracking-wide">Social Studies</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-wrap gap-1">
+<span class="text-xs bg-[#f0f2f4] dark:bg-[#323d47] px-2 py-1 rounded">JHS 2</span>
+<span class="text-xs bg-[#f0f2f4] dark:bg-[#323d47] px-2 py-1 rounded">Primary 5</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5">
+<div class="size-2 rounded-full bg-green-500"></div>
+<span class="text-sm">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-background-light dark:hover:bg-[#323d47] rounded-lg transition-colors text-primary">
+<span class="material-symbols-outlined text-lg">call</span>
+</button>
+<button class="p-2 hover:bg-background-light dark:hover:bg-[#323d47] rounded-lg transition-colors text-[#617589]">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 flex items-center justify-between border-t border-[#f0f2f4] dark:border-[#2a343d]">
+<p class="text-sm text-[#617589]">Showing 1 to 4 of 24 teachers</p>
+<div class="flex gap-2">
+<button class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#f0f2f4] dark:border-[#2a343d] hover:bg-background-light dark:hover:bg-[#24303a] transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white font-bold text-sm">1</button>
+<button class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#f0f2f4] dark:border-[#2a343d] hover:bg-background-light dark:hover:bg-[#24303a] transition-colors">2</button>
+<button class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#f0f2f4] dark:border-[#2a343d] hover:bg-background-light dark:hover:bg-[#24303a] transition-colors">3</button>
+<button class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#f0f2f4] dark:border-[#2a343d] hover:bg-background-light dark:hover:bg-[#24303a] transition-colors">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Simple Footer -->
+<footer class="mt-auto py-6 px-10 border-t border-[#f0f2f4] dark:border-[#2a343d] flex justify-between items-center text-[#617589] text-xs">
+<p>© 2024 Ghana School Management System. Version 1.2.4</p>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Support Center</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+</footer>
+</main>
+</div>
+</div>
+<!-- Contact Teacher Modal (Static Example Hidden Overlay) -->
+<!-- This represents the concept of clicking 'Call' -->
+<div class="fixed inset-0 bg-black/50 hidden z-[60] flex items-center justify-center p-4">
+<div class="bg-white dark:bg-[#1a242d] rounded-xl shadow-xl max-w-md w-full p-6">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold">Teacher Contact Info</h3>
+<button class="text-[#617589] hover:text-[#111418]">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex items-center gap-4 mb-6">
+<div class="size-16 rounded-full bg-gray-200 border-2 border-primary/20"></div>
+<div>
+<p class="font-bold text-lg">Abena Mensah</p>
+<p class="text-sm text-[#617589]">Science Department</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-3 bg-background-light dark:bg-[#24303a] rounded-lg">
+<span class="material-symbols-outlined text-primary">call</span>
+<div>
+<p class="text-xs text-[#617589] uppercase font-bold">Phone Number</p>
+<p class="font-medium">+233 24 000 0000</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 bg-background-light dark:bg-[#24303a] rounded-lg">
+<span class="material-symbols-outlined text-primary">mail</span>
+<div>
+<p class="text-xs text-[#617589] uppercase font-bold">Email Address</p>
+<p class="font-medium">abena.mensah@ghanaschool.edu</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 bg-primary text-white py-3 rounded-lg font-bold hover:bg-primary/90 transition-colors">Done</button>
+</div>
+</div>
+<script>
+    async function fetchTeachers(params) {
+        const query = params ? '?' + new URLSearchParams(params).toString() : '';
+        try {
+            const response = await fetch('/api/teachers' + query);
+            if (!response.ok) {
+                return [];
+            }
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            return [];
+        }
+    }
+</script>
+</body></html>

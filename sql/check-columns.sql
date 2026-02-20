@@ -1,0 +1,2 @@
+USE ghschool;
+DESCRIBE students;

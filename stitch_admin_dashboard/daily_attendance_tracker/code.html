@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Daily Attendance Tracker - Ghana School Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Lexend', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .active-radio-present:checked + span { background-color: #22c55e; color: white; border-color: #22c55e; }
+        .active-radio-absent:checked + span { background-color: #ef4444; color: white; border-color: #ef4444; }
+        .active-radio-late:checked + span { background-color: #f59e0b; color: white; border-color: #f59e0b; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full bg-white dark:bg-background-dark border-b border-gray-200 dark:border-gray-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="bg-primary p-1.5 rounded-lg text-white">
+<span class="material-symbols-outlined block">school</span>
+</div>
+<h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight">Ghana School Manager</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-gray-500 hover:text-primary text-sm font-medium" href="#">Dashboard</a>
+<a class="text-gray-500 hover:text-primary text-sm font-medium" href="#">Students</a>
+<a class="text-primary text-sm font-semibold border-b-2 border-primary py-5" href="#">Attendance</a>
+<a class="text-gray-500 hover:text-primary text-sm font-medium" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-gray-400 text-sm">search</span>
+<input class="pl-10 pr-4 py-2 bg-gray-100 dark:bg-gray-800 border-none rounded-lg text-sm w-64 focus:ring-2 focus:ring-primary" placeholder="Search students..." type="text"/>
+</div>
+<button class="p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="size-9 rounded-full bg-primary/20 border-2 border-primary flex items-center justify-center text-primary font-bold text-xs" data-alt="User profile placeholder">
+                        AD
+                    </div>
+</div>
+</div>
+</div>
+</header>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Sidebar Navigation -->
+<aside class="w-full lg:w-64 flex-shrink-0">
+<div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 sticky top-24">
+<div class="mb-6 px-2">
+<h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Main Menu</h3>
+<p class="text-sm font-medium text-gray-600 dark:text-gray-400">Basic School Admin</p>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-sm font-medium">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-primary/10 text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">how_to_reg</span>
+<span class="text-sm font-semibold">Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">menu_book</span>
+<span class="text-sm font-medium">Gradebook</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">calendar_month</span>
+<span class="text-sm font-medium">Schedules</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">group</span>
+<span class="text-sm font-medium">Staff</span>
+</a>
+</nav>
+<!-- Calendar Mini Picker Integration -->
+<div class="mt-8 pt-6 border-t border-gray-100 dark:border-gray-800">
+<div class="flex items-center justify-between px-2 mb-4">
+<span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Select Date</span>
+<button class="text-primary text-xs font-semibold">Today</button>
+</div>
+<div class="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-2">
+<div class="flex items-center justify-between mb-2">
+<button class="p-1 hover:bg-white rounded"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<span class="text-xs font-bold">October 2023</span>
+<button class="p-1 hover:bg-white rounded"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+<div class="grid grid-cols-7 text-[10px] text-center font-bold text-gray-400 mb-1">
+<div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+</div>
+<div class="grid grid-cols-7 gap-1 text-[11px] text-center">
+<div class="p-1 text-gray-300">27</div><div class="p-1 text-gray-300">28</div><div class="p-1 text-gray-300">29</div><div class="p-1 text-gray-300">30</div><div class="p-1">1</div><div class="p-1">2</div><div class="p-1">3</div>
+<div class="p-1">4</div><div class="p-1 bg-primary text-white rounded-full font-bold">5</div><div class="p-1">6</div><div class="p-1">7</div><div class="p-1">8</div><div class="p-1">9</div><div class="p-1">10</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1">
+<!-- Page Header & Breadcrumbs -->
+<nav class="flex text-sm text-gray-500 mb-4 items-center gap-2">
+<a class="hover:text-primary transition-colors" href="#">School</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Attendance</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-gray-900 dark:text-white font-medium">Daily Tracker</span>
+</nav>
+<div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+<div>
+<h1 class="text-3xl font-black text-gray-900 dark:text-white tracking-tight">Daily Attendance Tracker</h1>
+<p class="text-gray-500 mt-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">meeting_room</span>
+                            Class 4B • 32 Students Registered • Term 1
+                        </p>
+</div>
+<div class="flex gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-gray-200 dark:bg-gray-900 dark:border-gray-800 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-bold shadow-sm hover:bg-gray-50 transition-all">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+                            Mark All Present
+                        </button>
+<button class="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-gray-200 dark:bg-gray-900 dark:border-gray-800 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-bold shadow-sm hover:bg-gray-50 transition-all">
+<span class="material-symbols-outlined text-lg">download</span>
+                            Export List
+                        </button>
+</div>
+</div>
+<!-- Attendance Table -->
+<div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-800/50 text-gray-500 uppercase text-[11px] font-bold tracking-wider">
+<th class="px-6 py-4 w-16">#</th>
+<th class="px-6 py-4">Student Name</th>
+<th class="px-6 py-4 text-center">Status</th>
+<th class="px-6 py-4 text-right">Last Remark</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+<!-- Student Row 1 -->
+<tr class="hover:bg-gray-50/50 dark:hover:bg-gray-800/30 transition-colors">
+<td class="px-6 py-4 text-gray-400 font-medium">01</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-xs" data-alt="Student avatar placeholder">AA</div>
+<div>
+<p class="font-semibold text-gray-900 dark:text-white">ABBAN, Araba Mensah</p>
+<p class="text-xs text-gray-500">ID: 2023-04B-001</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<div class="inline-flex p-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
+<label class="cursor-pointer">
+<input checked="" class="hidden active-radio-present" name="student1" type="radio"/>
+<span class="px-4 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1 border border-transparent">Present</span>
+</label>
+<label class="cursor-pointer">
+<input class="hidden active-radio-absent" name="student1" type="radio"/>
+<span class="px-4 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1 border border-transparent">Absent</span>
+</label>
+<label class="cursor-pointer">
+<input class="hidden active-radio-late" name="student1" type="radio"/>
+<span class="px-4 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1 border border-transparent">Late</span>
+</label>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right text-sm text-gray-400">---</td>
+</tr>
+<!-- Student Row 2 -->
+<tr class="hover:bg-gray-50/50 dark:hover:bg-gray-800/30 transition-colors">
+<td class="px-6 py-4 text-gray-400 font-medium">02</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-xs" data-alt="Student avatar placeholder">KB</div>
+<div>
+<p class="font-semibold text-gray-900 dark:text-white">BOATENG, Kofi Kumi</p>
+<p class="text-xs text-gray-500">ID: 2023-04B-002</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<div class="inline-flex p-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
+<label class="cursor-pointer">
+<input class="hidden active-radio-present" name="student2" type="radio"/>
+<span class="px-4 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1 border border-transparent">Present</span>
+</label>
+<label class="cursor-pointer">
+<input checked="" class="hidden active-radio-absent" name="student2" type="radio"/>
+<span class="px-4 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1 border border-transparent">Absent</span>
+</label>
+<label class="cursor-pointer">
+<input class="hidden active-radio-late" name="student2" type="radio"/>
+<span class="px-4 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1 border border-transparent">Late</span>
+</label>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right text-sm text-red-500 font-medium">Sick Leave</td>
+</tr>
+<!-- Student Row 3 -->
+<tr class="hover:bg-gray-50/50 dark:hover:bg-gray-800/30 transition-colors">
+<td class="px-6 py-4 text-gray-400 font-medium">03</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-xs" data-alt="Student avatar placeholder">ED</div>
+<div>
+<p class="font-semibold text-gray-900 dark:text-white">DARKO, Efua Serwaa</p>
+<p class="text-xs text-gray-500">ID: 2023-04B-003</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<div class="inline-flex p-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
+<label class="cursor-pointer">
+<input class="hidden active-radio-present" name="student3" type="radio"/>
+<span class="px-4 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1 border border-transparent">Present</span>
+</label>
+<label class="cursor-pointer">
+<input class="hidden active-radio-absent" name="student3" type="radio"/>
+<span class="px-4 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1 border border-transparent">Absent</span>
+</label>
+<label class="cursor-pointer">
+<input checked="" class="hidden active-radio-late" name="student3" type="radio"/>
+<span class="px-4 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1 border border-transparent">Late</span>
+</label>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right text-sm text-gray-400">---</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-gray-50/50 dark:hover:bg-gray-800/30 transition-colors">
+<td class="px-6 py-4 text-gray-400 font-medium">04</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-bold text-xs" data-alt="Student avatar placeholder">EK</div>
+<div>
+<p class="font-semibold text-gray-900 dark:text-white">KUMAH, Emmanuel</p>
+<p class="text-xs text-gray-500">ID: 2023-04B-004</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<div class="inline-flex p-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
+<label class="cursor-pointer">
+<input checked="" class="hidden active-radio-present" name="student4" type="radio"/>
+<span class="px-4 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1 border border-transparent">Present</span>
+</label>
+<label class="cursor-pointer">
+<input class="hidden active-radio-absent" name="student4" type="radio"/>
+<span class="px-4 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1 border border-transparent">Absent</span>
+</label>
+<label class="cursor-pointer">
+<input class="hidden active-radio-late" name="student4" type="radio"/>
+<span class="px-4 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1 border border-transparent">Late</span>
+</label>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right text-sm text-gray-400">---</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-gray-50/50 dark:hover:bg-gray-800/30 transition-colors">
+<td class="px-6 py-4 text-gray-400 font-medium">05</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center font-bold text-xs" data-alt="Student avatar placeholder">OO</div>
+<div>
+<p class="font-semibold text-gray-900 dark:text-white">OWUSU, Olivia</p>
+<p class="text-xs text-gray-500">ID: 2023-04B-005</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<div class="inline-flex p-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
+<label class="cursor-pointer">
+<input checked="" class="hidden active-radio-present" name="student5" type="radio"/>
+<span class="px-4 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1 border border-transparent">Present</span>
+</label>
+<label class="cursor-pointer">
+<input class="hidden active-radio-absent" name="student5" type="radio"/>
+<span class="px-4 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1 border border-transparent">Absent</span>
+</label>
+<label class="cursor-pointer">
+<input class="hidden active-radio-late" name="student5" type="radio"/>
+<span class="px-4 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1 border border-transparent">Late</span>
+</label>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right text-sm text-gray-400">---</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination-like stats -->
+<div class="p-4 bg-gray-50 dark:bg-gray-800/50 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between">
+<p class="text-xs font-medium text-gray-500 italic">Scroll for more students (Showing 5 of 32)</p>
+<div class="flex gap-2">
+<span class="inline-flex items-center px-2 py-1 bg-green-100 text-green-700 rounded text-[10px] font-bold">28 Present</span>
+<span class="inline-flex items-center px-2 py-1 bg-red-100 text-red-700 rounded text-[10px] font-bold">2 Absent</span>
+<span class="inline-flex items-center px-2 py-1 bg-amber-100 text-amber-700 rounded text-[10px] font-bold">2 Late</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<!-- Floating Footer Action Bar -->
+<div class="fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 p-4 z-50">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="hidden md:flex flex-col">
+<p class="text-sm font-bold text-gray-900 dark:text-white leading-tight">Review Changes</p>
+<p class="text-xs text-gray-500">32 student records updated for Oct 5, 2023</p>
+</div>
+<div class="flex gap-4 w-full md:w-auto">
+<button class="flex-1 md:flex-none px-6 py-3 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-bold hover:bg-gray-50 transition-all">
+                    Discard
+                </button>
+<button class="flex-[2] md:flex-none px-12 py-3 bg-primary text-white rounded-xl font-bold shadow-lg shadow-primary/30 hover:bg-blue-600 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl">save</span>
+                    Save Attendance
+                </button>
+</div>
+</div>
+</div>
+<!-- Spacer for fixed bottom bar -->
+<div class="h-24"></div>
+<script>
+    async function submitAttendance(records) {
+        try {
+            const response = await fetch('/api/attendance', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(records)
+            });
+            if (!response.ok) {
+                return null;
+            }
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    async function fetchAttendanceByDate(date) {
+        try {
+            const response = await fetch('/api/attendance/' + encodeURIComponent(date));
+            if (!response.ok) {
+                return null;
+            }
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            return null;
+        }
+    }
+</script>
+</body></html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Financial and Academic Reports - EduManage Ghana</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Lexend', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#dbe0e6] dark:border-[#2d3748] bg-white dark:bg-background-dark px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.8261 17.4264C16.7203 18.1174 20.2244 18.5217 24 18.5217C27.7756 18.5217 31.2797 18.1174 34.1739 17.4264C36.9144 16.7722 39.9967 15.2331 41.3563 14.1648L24.8486 40.6391C24.4571 41.267 23.5429 41.267 23.1514 40.6391L6.64374 14.1648C8.00331 15.2331 11.0856 16.7722 13.8261 17.4264Z" fill="currentColor"></path>
+<path clip-rule="evenodd" d="M39.998 12.236C39.9944 12.2537 39.9875 12.2845 39.9748 12.3294C39.9436 12.4399 39.8949 12.5741 39.8346 12.7175C39.8168 12.7597 39.7989 12.8007 39.7813 12.8398C38.5103 13.7113 35.9788 14.9393 33.7095 15.4811C30.9875 16.131 27.6413 16.5217 24 16.5217C20.3587 16.5217 17.0125 16.131 14.2905 15.4811C12.0012 14.9346 9.44505 13.6897 8.18538 12.8168C8.17384 12.7925 8.16216 12.767 8.15052 12.7408C8.09919 12.6249 8.05721 12.5114 8.02977 12.411C8.00356 12.3152 8.00039 12.2667 8.00004 12.2612C8.00004 12.261 8 12.2607 8.00004 12.2612C8.00004 12.2359 8.0104 11.9233 8.68485 11.3686C9.34546 10.8254 10.4222 10.2469 11.9291 9.72276C14.9242 8.68098 19.1919 8 24 8C28.8081 8 33.0758 8.68098 36.0709 9.72276C37.5778 10.2469 38.6545 10.8254 39.3151 11.3686C39.9006 11.8501 39.9857 12.1489 39.998 12.236ZM4.95178 15.2312L21.4543 41.6973C22.6288 43.5809 25.3712 43.5809 26.5457 41.6973L43.0534 15.223C43.0709 15.1948 43.0878 15.1662 43.104 15.1371L41.3563 14.1648C43.104 15.1371 43.1038 15.1374 43.104 15.1371L43.1051 15.135L43.1065 15.1325L43.1101 15.1261L43.1199 15.1082C43.1276 15.094 43.1377 15.0754 43.1497 15.0527C43.1738 15.0075 43.2062 14.9455 43.244 14.8701C43.319 14.7208 43.4196 14.511 43.5217 14.2683C43.6901 13.8679 44 13.0689 44 12.2609C44 10.5573 43.003 9.22254 41.8558 8.2791C40.6947 7.32427 39.1354 6.55361 37.385 5.94477C33.8654 4.72057 29.133 4 24 4C18.867 4 14.1346 4.72057 10.615 5.94478C8.86463 6.55361 7.30529 7.32428 6.14419 8.27911C4.99695 9.22255 3.99999 10.5573 3.99999 12.2609C3.99999 13.1275 4.29264 13.9078 4.49321 14.3607C4.60375 14.6102 4.71348 14.8196 4.79687 14.9689C4.83898 15.0444 4.87547 15.1065 4.9035 15.1529C4.91754 15.1762 4.92954 15.1957 4.93916 15.2111L4.94662 15.223L4.95178 15.2312ZM35.9868 18.996L24 38.22L12.0131 18.996C12.4661 19.1391 12.9179 19.2658 13.3617 19.3718C16.4281 20.1039 20.0901 20.5217 24 20.5217C27.9099 20.5217 31.5719 20.1039 34.6383 19.3718C35.082 19.2658 35.5339 19.1391 35.9868 18.996Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-tight">EduManage Ghana</h2>
+</div>
+<div class="flex items-center gap-6">
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Students</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Staff</a>
+<a class="text-sm font-medium leading-normal text-primary underline underline-offset-4" href="#">Finance</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Reports</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<label class="flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-[#f0f2f4] dark:bg-[#1e293b]">
+<div class="text-[#617589] flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:outline-0 focus:ring-0 h-full placeholder:text-[#617589] px-4 pl-2 text-base font-normal" placeholder="Search reports..." value=""/>
+</div>
+</label>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#617589] cursor-pointer">notifications</span>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 border-2 border-primary" data-alt="Admin profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDCWTHg3CLTsulDYANqTSUhoAxlcbW3_l8aNsJo6joabpRM3pELytORInpmUVjzbtxmJHnCHzdBr1rtW172noWTAP-rGlY0EbZqosWdqhUk0lRHv7vzCDM00fIFHxzMTAXFXHJN4Nxy26eDjJ9D87UT7nfq1xpxwIa-J3PhUmWVlBlXSICR0OSjhom8e3ga8wC5_ULr7th6CC1nIQqSs_7M9bZjbuiRf4-KFNHkiJqLjmo9OdyJXZhUkcLxrAgu5APdGQIjsnwoaH_r");'></div>
+</div>
+</div>
+</header>
+<main class="flex flex-1 flex-col items-center py-8">
+<div class="w-full max-w-[1100px] px-6">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-end gap-4 mb-8">
+<div class="flex flex-col gap-2">
+<h1 class="text-4xl font-black leading-tight tracking-[-0.033em]">Financial and Academic Reports</h1>
+<p class="text-[#617589] text-lg font-medium">Current Term: <span class="text-primary">Michaelmas 2023</span> | Academic Year 2023/2024</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 rounded-lg h-12 px-6 bg-[#f0f2f4] dark:bg-[#1e293b] text-[#111418] dark:text-white text-sm font-bold transition-all hover:bg-[#e2e5e9]">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                            Filter View
+                        </button>
+<button class="flex items-center gap-2 rounded-lg h-12 px-6 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:brightness-110">
+<span class="material-symbols-outlined text-lg">add</span>
+                            Generate New Report
+                        </button>
+</div>
+</div>
+<!-- KPI Stats Section -->
+<div class="flex flex-wrap gap-6 mb-8">
+<div class="flex min-w-[200px] flex-1 flex-col gap-2 rounded-xl bg-white dark:bg-background-dark p-6 border border-[#dbe0e6] dark:border-[#2d3748] shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-[#617589] text-sm font-medium">Total Fees Collected</p>
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<p class="text-3xl font-bold leading-tight">GHS 45,200</p>
+<div class="flex items-center gap-1 text-[#078838]">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<p class="text-sm font-bold">+12% vs last term</p>
+</div>
+</div>
+<div class="flex min-w-[200px] flex-1 flex-col gap-2 rounded-xl bg-white dark:bg-background-dark p-6 border border-[#dbe0e6] dark:border-[#2d3748] shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-[#617589] text-sm font-medium">Average Attendance</p>
+<span class="material-symbols-outlined text-primary">how_to_reg</span>
+</div>
+<p class="text-3xl font-bold leading-tight">94%</p>
+<div class="flex items-center gap-1 text-[#078838]">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<p class="text-sm font-bold">+2.4% overall</p>
+</div>
+</div>
+<div class="flex min-w-[200px] flex-1 flex-col gap-2 rounded-xl bg-white dark:bg-background-dark p-6 border border-[#dbe0e6] dark:border-[#2d3748] shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-[#617589] text-sm font-medium">Total Outstanding</p>
+<span class="material-symbols-outlined text-[#e73908]">pending_actions</span>
+</div>
+<p class="text-3xl font-bold leading-tight">GHS 12,800</p>
+<div class="flex items-center gap-1 text-[#e73908]">
+<span class="material-symbols-outlined text-sm">priority_high</span>
+<p class="text-sm font-bold">18 students overdue</p>
+</div>
+</div>
+</div>
+<!-- Insights Section Header -->
+<div class="flex items-center gap-2 px-1 mb-4">
+<h2 class="text-2xl font-bold leading-tight tracking-tight">Data Insights</h2>
+<span class="material-symbols-outlined text-[#617589] text-lg cursor-help" title="Visual summary of term performance">info</span>
+</div>
+<!-- Charts Section -->
+<div class="flex flex-wrap gap-6 mb-12">
+<!-- Attendance Chart -->
+<div class="flex min-w-[340px] flex-1 flex-col gap-6 rounded-xl border border-[#dbe0e6] dark:border-[#2d3748] bg-white dark:bg-background-dark p-8 shadow-sm">
+<div>
+<p class="text-lg font-bold">Monthly Attendance Trends</p>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-3xl font-extrabold text-primary">94%</span>
+<span class="text-[#617589] text-sm font-medium">Term Average</span>
+</div>
+</div>
+<div class="grid h-48 grid-cols-6 items-end gap-4 px-2">
+<div class="group relative flex flex-col items-center">
+<div class="w-full bg-primary/20 rounded-t-lg transition-all group-hover:bg-primary" style="height: 85%;"></div>
+<p class="mt-2 text-xs font-bold text-[#617589]">Sep</p>
+</div>
+<div class="group relative flex flex-col items-center">
+<div class="w-full bg-primary/20 rounded-t-lg transition-all group-hover:bg-primary" style="height: 92%;"></div>
+<p class="mt-2 text-xs font-bold text-[#617589]">Oct</p>
+</div>
+<div class="group relative flex flex-col items-center">
+<div class="w-full bg-primary/20 rounded-t-lg transition-all group-hover:bg-primary" style="height: 70%;"></div>
+<p class="mt-2 text-xs font-bold text-[#617589]">Nov</p>
+</div>
+<div class="group relative flex flex-col items-center">
+<div class="w-full bg-primary rounded-t-lg shadow-md shadow-primary/20" style="height: 94%;"></div>
+<p class="mt-2 text-xs font-bold text-primary">Dec</p>
+</div>
+<div class="group relative flex flex-col items-center">
+<div class="w-full bg-primary/20 rounded-t-lg transition-all group-hover:bg-primary" style="height: 0%;"></div>
+<p class="mt-2 text-xs font-bold text-[#617589]">Jan</p>
+</div>
+<div class="group relative flex flex-col items-center">
+<div class="w-full bg-primary/20 rounded-t-lg transition-all group-hover:bg-primary" style="height: 0%;"></div>
+<p class="mt-2 text-xs font-bold text-[#617589]">Feb</p>
+</div>
+</div>
+</div>
+<!-- Fee Status Pie/Progress Chart -->
+<div class="flex min-w-[340px] flex-1 flex-col gap-6 rounded-xl border border-[#dbe0e6] dark:border-[#2d3748] bg-white dark:bg-background-dark p-8 shadow-sm">
+<div>
+<p class="text-lg font-bold">Fee Collection Status</p>
+<p class="text-[#617589] text-sm mt-1">GHS 58,000 Total Target</p>
+</div>
+<div class="flex flex-col flex-1 justify-center gap-8">
+<div class="relative flex items-center justify-center">
+<svg class="size-36 transform -rotate-90">
+<circle class="text-[#f0f2f4] dark:text-[#2d3748]" cx="72" cy="72" fill="transparent" r="64" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary" cx="72" cy="72" fill="transparent" r="64" stroke="currentColor" stroke-dasharray="402" stroke-dashoffset="88" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-black">78%</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-[#617589]">Collected</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col border-l-4 border-primary pl-3">
+<p class="text-xs font-bold text-[#617589]">Collected</p>
+<p class="text-lg font-bold">GHS 45,200</p>
+</div>
+<div class="flex flex-col border-l-4 border-[#e73908] pl-3">
+<p class="text-xs font-bold text-[#617589]">Outstanding</p>
+<p class="text-lg font-bold">GHS 12,800</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Report List Section -->
+<div class="flex items-center justify-between px-1 mb-6">
+<h2 class="text-2xl font-bold leading-tight tracking-tight">Downloadable Reports</h2>
+<div class="flex items-center gap-4">
+<div class="flex rounded-lg border border-[#dbe0e6] dark:border-[#2d3748] overflow-hidden">
+<button class="px-4 py-2 bg-white dark:bg-[#1e293b] text-sm font-bold border-r border-[#dbe0e6] dark:border-[#2d3748]">All</button>
+<button class="px-4 py-2 bg-transparent text-sm font-medium text-[#617589]">Financial</button>
+<button class="px-4 py-2 bg-transparent text-sm font-medium text-[#617589]">Academic</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4 overflow-hidden rounded-xl border border-[#dbe0e6] dark:border-[#2d3748] bg-white dark:bg-background-dark mb-12">
+<!-- Report Item 1 -->
+<div class="flex items-center justify-between p-5 border-b border-[#f0f2f4] dark:border-[#2d3748] hover:bg-[#f6f7f8] dark:hover:bg-[#1e293b] transition-colors">
+<div class="flex items-center gap-4">
+<div class="flex size-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-2xl">account_balance_wallet</span>
+</div>
+<div>
+<h3 class="font-bold">End of Term Statement</h3>
+<p class="text-sm text-[#617589]">Detailed breakdown of fees collected and expenses for Michaelmas 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<p class="text-xs font-bold text-[#617589]">LAST UPDATED</p>
+<p class="text-sm font-medium">Dec 12, 2023</p>
+</div>
+<button class="flex items-center gap-2 rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold hover:brightness-110">
+<span class="material-symbols-outlined text-lg">download</span>
+                                PDF
+                            </button>
+</div>
+</div>
+<!-- Report Item 2 -->
+<div class="flex items-center justify-between p-5 border-b border-[#f0f2f4] dark:border-[#2d3748] hover:bg-[#f6f7f8] dark:hover:bg-[#1e293b] transition-colors">
+<div class="flex items-center gap-4">
+<div class="flex size-12 items-center justify-center rounded-lg bg-green-100 text-[#078838]">
+<span class="material-symbols-outlined text-2xl">school</span>
+</div>
+<div>
+<h3 class="font-bold">Class Performance Summary</h3>
+<p class="text-sm text-[#617589]">Aggregated academic grades by class and subject ranking</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<p class="text-xs font-bold text-[#617589]">LAST UPDATED</p>
+<p class="text-sm font-medium">Dec 14, 2023</p>
+</div>
+<button class="flex items-center gap-2 rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold hover:brightness-110">
+<span class="material-symbols-outlined text-lg">download</span>
+                                PDF
+                            </button>
+</div>
+</div>
+<!-- Report Item 3 -->
+<div class="flex items-center justify-between p-5 border-b border-[#f0f2f4] dark:border-[#2d3748] hover:bg-[#f6f7f8] dark:hover:bg-[#1e293b] transition-colors">
+<div class="flex items-center gap-4">
+<div class="flex size-12 items-center justify-center rounded-lg bg-red-100 text-[#e73908]">
+<span class="material-symbols-outlined text-2xl">person_alert</span>
+</div>
+<div>
+<h3 class="font-bold">Debtors List</h3>
+<p class="text-sm text-[#617589]">List of students with outstanding balances exceeding GHS 500</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<p class="text-xs font-bold text-[#617589]">LAST UPDATED</p>
+<p class="text-sm font-medium">Dec 15, 2023</p>
+</div>
+<button class="flex items-center gap-2 rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold hover:brightness-110">
+<span class="material-symbols-outlined text-lg">download</span>
+                                PDF
+                            </button>
+</div>
+</div>
+<!-- Report Item 4 -->
+<div class="flex items-center justify-between p-5 hover:bg-[#f6f7f8] dark:hover:bg-[#1e293b] transition-colors">
+<div class="flex items-center gap-4">
+<div class="flex size-12 items-center justify-center rounded-lg bg-blue-100 text-blue-600">
+<span class="material-symbols-outlined text-2xl">event_available</span>
+</div>
+<div>
+<h3 class="font-bold">Staff Attendance Log</h3>
+<p class="text-sm text-[#617589]">Monthly attendance and clock-in history for all faculty</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<p class="text-xs font-bold text-[#617589]">LAST UPDATED</p>
+<p class="text-sm font-medium">Dec 10, 2023</p>
+</div>
+<button class="flex items-center gap-2 rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold hover:brightness-110">
+<span class="material-symbols-outlined text-lg">download</span>
+                                PDF
+                            </button>
+</div>
+</div>
+</div>
+<!-- Footer Notice -->
+<div class="flex justify-center p-8 bg-primary/5 rounded-2xl mb-12 border border-primary/10">
+<div class="flex items-center gap-4 max-w-2xl text-center flex-col">
+<span class="material-symbols-outlined text-3xl text-primary">security</span>
+<p class="text-sm font-medium text-[#617589]">
+                            All reports are generated based on data verified by the school administration. Reports are encrypted and follow Data Protection guidelines. Need a custom report? <a class="text-primary font-bold underline" href="#">Contact IT Support</a>.
+                        </p>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+    async function fetchFinancialReports(params) {
+        const query = params ? '?' + new URLSearchParams(params).toString() : '';
+        try {
+            const response = await fetch('/api/reports/financial' + query);
+            if (!response.ok) {
+                return null;
+            }
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    async function fetchAcademicReports(params) {
+        const query = params ? '?' + new URLSearchParams(params).toString() : '';
+        try {
+            const response = await fetch('/api/reports/academic' + query);
+            if (!response.ok) {
+                return null;
+            }
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            return null;
+        }
+    }
+</script>
+</body></html>
